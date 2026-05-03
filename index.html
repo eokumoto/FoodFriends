@@ -13,7 +13,9 @@
 html{font-size:16px}
 body{font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#f5f3ff 0%,#eff6ff 45%,#ffffff 100%);color:var(--g8);min-height:100dvh}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
-input,select{font-family:inherit}
+input,select,textarea{font-family:'Inter',system-ui,sans-serif;font-size:.9rem}
+textarea{line-height:1.4;resize:vertical}
+textarea::placeholder{font-style:italic;color:#9ca3af}
 #app{max-width:480px;margin:0 auto;min-height:100dvh}
 .page{display:none;padding-bottom:96px}.page.active{display:block}
 .hdr{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:20px 20px 0;position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.04)}
@@ -66,7 +68,7 @@ input,select{font-family:inherit}
 .gloc{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bl);color:var(--b)}
 .grm{font-size:.8rem;color:var(--g4);padding:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:14px;font-size:.875rem;font-weight:700;border:none}
-.btn-p{background:var(--g);color:#fff}
+.btn-p{background:var(--g);color:#fff}[data-action="save-add"],[data-action="save-edit"]{background:#d8b4fe !important;color:#1e1e1e !important}[data-action="save-add"]:hover,[data-action="save-edit"]:hover{background:#c084fc !important}
 .btn-g{background:var(--g1);color:var(--g6)}
 .btn-add{width:40px;height:40px;border-radius:999px;background:var(--g);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .inp{width:100%;padding:10px 12px;border:1.5px solid var(--g2);border-radius:8px;font-size:.9rem;background:var(--w);outline:none}
@@ -86,6 +88,10 @@ input,select{font-family:inherit}
 .mt{font-size:1.1rem;font-weight:800}
 .mx{width:40px;height:40px;border-radius:999px;background:var(--g1);color:var(--g6);font-size:.9rem;display:flex;align-items:center;justify-content:center}
 .mf{position:sticky;bottom:0;background:var(--w);padding:12px 0 calc(28px + env(safe-area-inset-bottom));display:flex;gap:10px;margin-top:8px}.mf .btn{flex:1}
+#mo-add .mc{max-height:100dvh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#mo-add .mf{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(28px + env(safe-area-inset-bottom))}
+#mo-edit .mc{max-height:100dvh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#mo-edit .mf{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(28px + env(safe-area-inset-bottom))}
 .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g8);color:#fff;padding:10px 16px;border-radius:16px;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:300;max-width:calc(100vw - 32px);text-align:center;display:flex;align-items:center;gap:10px;white-space:normal}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .toast-msg{flex:1;text-align:left}
@@ -278,8 +284,8 @@ input,select{font-family:inherit}
 
 
 /* ── Detail modal redesign ── */
-.det-modal{background:var(--w);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:96dvh;height:96dvh;display:flex;flex-direction:column;overflow:hidden}
-.det-hdr{background:linear-gradient(135deg,#e9d5ff 0%,#c4b5fd 100%);padding:20px 20px 24px;flex-shrink:0;position:relative}
+
+.det-hdr{background:#e9d4ff;padding:20px 20px 24px;flex-shrink:0;position:relative}
 .det-hdr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
 .det-hdr-name{font-size:1.6rem;font-weight:800;color:#1e1b4b;line-height:1.2;flex:1;padding-right:12px}
 .det-close{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.7);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#4b5563;flex-shrink:0}
@@ -299,7 +305,7 @@ input,select{font-family:inherit}
 .det-section-icon{width:32px;height:32px;border-radius:10px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
 .det-notes-box{background:#f9fafb;border-radius:12px;padding:12px 14px;font-size:.85rem;color:#374151;line-height:1.5;min-height:60px}
 .det-notes-empty{color:#9ca3af;font-style:italic}
-.det-recipe-card{text-decoration:none;color:inherit;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.12s}
+.det-recipe-card,.det-recipe-card:visited,.det-recipe-card:hover,.det-recipe-card:active{text-decoration:none;color:inherit}.det-recipe-card *{text-decoration:none}.det-recipe-card{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.12s}
 .det-recipe-card:hover{box-shadow:0 3px 10px rgba(0,0,0,.1)}
 .det-recipe-icon{width:36px;height:36px;border-radius:10px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
 .det-recipe-body{flex:1;min-width:0}
@@ -308,15 +314,25 @@ input,select{font-family:inherit}
 .det-recipe-extra{font-size:.75rem;color:#6b7280;margin-bottom:2px}
 .det-recipe-time{font-size:.72rem;color:#9ca3af;margin-bottom:4px}.det-recipe-steps{list-style:none;counter-reset:rs;display:flex;flex-direction:column;gap:2px;margin-top:4px}.det-recipe-steps li{counter-increment:rs;display:flex;gap:6px;font-size:.72rem;color:#6b7280;line-height:1.4}.det-recipe-steps li::before{content:counter(rs);flex-shrink:0;width:16px;height:16px;background:#f3e8ff;color:#7c3aed;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 .det-recipe-arrow{color:#c4b5fd;font-size:1rem;flex-shrink:0;margin-top:2px}.det-recipe-card *{text-decoration:none}
+.allergy-warning-tag{display:inline-flex;align-items:center;width:fit-content;margin:6px 0;padding:4px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:.75rem;font-weight:700}
 .det-tip-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .det-tip-num{width:24px;height:24px;border-radius:50%;background:#f3e8ff;color:#7c3aed;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 .det-tip-text{font-size:.83rem;color:#374151;line-height:1.5}
-.det-footer{display:flex;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f0f0f5;flex-shrink:0}
-.det-btn-edit{flex:1;padding:14px;border-radius:14px;background:#f3e8ff;color:#7c3aed;font-size:.9rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
-.det-btn-edit:hover{background:#ede9fe}
-.det-btn-delete{flex:1;padding:14px;border-radius:14px;background:#fef2f2;color:#dc2626;font-size:.9rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
-.det-btn-delete:hover{background:#fee2e2}
+
+
+
+
+
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+
+.det-bottom-actions{position:sticky;bottom:0;background:#fff;display:flex;gap:12px;padding:12px 0 calc(24px + env(safe-area-inset-bottom));margin-top:20px;border-top:1px solid #e5e7eb}.det-bottom-actions button{flex:1;border-radius:14px;padding:14px;font-weight:800;border:none;cursor:pointer}.det-edit-btn{background:#d8b4fe;color:#1e1e1e}.det-used-btn{background:#fecaca;color:#991b1b}
+#mo-detail .mc{height:100dvh;max-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0;padding-bottom:calc(180px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;display:flex;flex-direction:column}
+#mo-detail .detail-bottom-spacer{height:160px;flex-shrink:0}
+#mo-detail .det-bottom-actions{position:static;background:#fff;display:flex;flex-direction:row;gap:12px;padding:16px 24px 8px;margin:0;border-top:none}
+#mo-detail .det-bottom-actions button{flex:1;min-width:0;border-radius:14px;padding:14px 10px;font-weight:800;text-align:center;border:none;cursor:pointer;font-family:inherit;font-size:.9rem}
+#mo-detail .det-edit-btn{background:#e9d4ff;color:#1e1e1e}
+#mo-detail .det-edit-btn:hover{background:#d8b4fe}
+#mo-detail .det-used-btn{background:#bbf7d0;color:#166534}
 </style>
 </head>
 <body>
@@ -336,7 +352,7 @@ input,select{font-family:inherit}
     </div>
     <div class="pg-body">
       <div class="gro-add-bar">
-        <input type="text" id="gro-inp" class="gro-add-inp" placeholder="Type item name (chicken, salt, milk…)" autocomplete="off">
+        <input type="text" id="gro-inp" class="gro-add-inp" placeholder="Type item name" autocomplete="off">
         <button id="btn-gro-add" class="gro-add-btn">Add</button>
       </div>
       <div id="gro-list" class="gro-card"></div>
@@ -630,11 +646,11 @@ function renderSettingsAbout(el) {
   el.innerHTML = '<div class="set-page-hdr">'
     + settingsBackBtn()
     + '<div class="set-page-title">' + lucideIcon('info', 36, '#4b5563') + '<span>About</span></div>'
-    + '<div class="set-page-sub">Information about food expiration dates</div>'
+    + '<div class="set-page-sub"></div>'
     + '</div>'
     + '<div class="set-card">'
     + '<div class="set-card-title"><span class="sc-icon" style="width:28px;height:28px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center">' + lucideIcon('info', 16, '#3b82f6') + '</span>About Food Expiration Dates</div>'
-    + '<div class="set-card-desc">Items with an asterisk (*) next to the expiration date have <strong>estimated expiration dates</strong> based on typical shelf life. You can edit these dates at any time to reflect the actual expiration date on your product.</div>'
+    + '<div class="set-card-desc">Food expiration estimates in this app are based on general food safety guidelines from sources such as the USDA (United States Department of Agriculture). These guidelines reflect typical storage conditions and recommended timeframes for food quality and safety. Actual shelf life may vary depending on factors like temperature, packaging, and handling. Always use your best judgment when determining if food is still safe to consume.</div>'
     + '</div>';
 }
 
@@ -737,7 +753,7 @@ function showSearchDropdown(inputId, ddId, suggestions, existing, addAction) {
 function renderGroceryList() {
   var el = document.getElementById('gro-list');
   if (!groceryItems.length) {
-    el.innerHTML = '<div class="gro-empty"><div class="gro-empty-box"><div class="gro-empty-title">No grocery items</div><div class="gro-empty-sub">Click the + button to add items</div></div></div>';
+    el.innerHTML = '<div class="gro-empty"><div class="gro-empty-box"><div class="gro-empty-title">No grocery items</div><div class="gro-empty-sub">Type one item at a time</div></div></div>';
     return;
   }
   el.innerHTML = groceryItems.map(function(it){
@@ -909,6 +925,60 @@ function showEditModal(id) {
   setTimeout(function(){document.getElementById('ed-name').focus()},100);
 }
 
+function recipeAllergyWarnings(recipeIngredients) {
+  var allergies = userSettings.allergies || [];
+  var warnings = [];
+  // Expanded allergy group keywords
+  var GROUPS = {
+    'nut': ['peanut','peanuts','almond','cashew','walnut','pecan','pistachio','hazelnut','nut','nuts'],
+    'peanut': ['peanut','peanuts'],
+    'tree nut': ['almond','cashew','walnut','pecan','pistachio','hazelnut'],
+    'dairy': ['milk','cheese','butter','cream','yogurt','parmesan','mozzarella','ricotta','whey'],
+    'gluten': ['flour','bread','pasta','wheat','noodle','tortilla','crouton','barley','rye'],
+    'wheat': ['flour','bread','pasta','wheat','noodle','tortilla'],
+    'egg': ['egg','eggs'],
+    'soy': ['soy sauce','tofu','edamame','miso','soy'],
+    'shellfish': ['shrimp','crab','lobster','clam','mussel','oyster'],
+    'fish': ['fish','salmon','tuna','anchovy','sardine','cod'],
+    'sesame': ['sesame','tahini']
+  };
+  allergies.forEach(function(allergy) {
+    var a = allergy.toLowerCase().replace(/ allergy$/,'').replace(/-free$/,'').trim();
+    // Get keywords for this allergy (use group if available, else use name itself)
+    var keywords = null;
+    for (var g in GROUPS) {
+      if (a === g || a.indexOf(g) !== -1 || g.indexOf(a) !== -1) { keywords = GROUPS[g]; break; }
+    }
+    if (!keywords) keywords = [a];
+    var matched = recipeIngredients.some(function(ing) {
+      var i = ing.toLowerCase();
+      return keywords.some(function(k){ return i.indexOf(k) !== -1; });
+    });
+    if (matched && warnings.indexOf(allergy) === -1) warnings.push(allergy);
+  });
+  return warnings;
+}
+
+function recipeUrlFor(recipeName) {
+  var n = recipeName.toLowerCase();
+  if (n.indexOf('stir-fry') !== -1 || n.indexOf('stir fry') !== -1) return 'https://www.allrecipes.com/recipe/223382/chicken-stir-fry/';
+  if (n.indexOf('french toast') !== -1) return 'https://www.allrecipes.com/recipe/7016/french-toast-i/';
+  if (n.indexOf('pancake') !== -1) return 'https://www.allrecipes.com/recipe/21014/good-old-fashioned-pancakes/';
+  if (n.indexOf('fried rice') !== -1) return 'https://www.allrecipes.com/recipe/79543/fried-rice-restaurant-style/';
+  if (n.indexOf('omelette') !== -1 || n.indexOf('omelet') !== -1) return 'https://www.allrecipes.com/recipe/262696/cheese-omelette/';
+  if (n.indexOf('scrambled egg') !== -1) return 'https://www.allrecipes.com/recipe/19777/scrambled-eggs/';
+  if (n.indexOf('avocado toast') !== -1) return 'https://www.allrecipes.com/recipe/269144/avocado-toast/';
+  if (n.indexOf('banana pancake') !== -1) return 'https://www.allrecipes.com/recipe/21014/good-old-fashioned-pancakes/';
+  if (n.indexOf('garlic') !== -1 && n.indexOf('pasta') !== -1) return 'https://www.allrecipes.com/recipe/11691/garlic-pasta/';
+  if (n.indexOf('bruschetta') !== -1) return 'https://www.allrecipes.com/recipe/14656/bruschetta-in-the-kitchen/';
+  if (n.indexOf('salmon') !== -1) return 'https://www.allrecipes.com/recipe/21176/baked-salmon-ii/';
+  if (n.indexOf('taco') !== -1) return 'https://www.allrecipes.com/recipe/24728/beef-tacos/';
+  if (n.indexOf('mushroom') !== -1) return 'https://www.allrecipes.com/recipe/14066/garlic-mushrooms/';
+  if (n.indexOf('spinach') !== -1 && n.indexOf('saute') !== -1) return 'https://www.allrecipes.com/recipe/14522/garlic-sauteed-spinach/';
+  if (n.indexOf('chicken') !== -1) return 'https://www.allrecipes.com/recipe/223382/chicken-stir-fry/';
+  return 'https://www.google.com/search?q=' + encodeURIComponent(recipeName + ' recipe');
+}
+
 function formatDatePretty(dateStr) {
   if (!dateStr) return '';
   var parts = dateStr.split('-');
@@ -954,20 +1024,28 @@ function showDetailModal(id) {
         var invNames = inventoryItems.map(function(x){return x.name.toLowerCase()});
         var extra = r.i.filter(function(ing){ return !invNames.some(function(n){ return n.indexOf(ing.toLowerCase())!==-1||ing.toLowerCase().indexOf(n)!==-1; }); });
         var searchQ = encodeURIComponent(r.n + ' recipe');
-        return '<div class="det-recipe-card" onclick="window.open(\'https://www.google.com/search?q='+searchQ+'\',\'_blank\')" style="cursor:pointer">'
+        // Allergy check
+        var warnings = recipeAllergyWarnings(r.i || []);
+        var strictMode = userSettings.strictMode !== false;
+        if (strictMode && warnings.length > 0) return '';
+        var warningHtml = (!strictMode && warnings.length)
+          ? '<div class="allergy-warning-tag">⚠️ Contains '+warnings.map(esc).join(', ')+'</div>'
+          : '';
+        return '<a class="det-recipe-card" href="'+recipeUrlFor(r.n)+'" target="_blank" rel="noopener">'
           +'<div class="det-recipe-icon">'+lucideIcon('external-link',18)+'</div>'
           +'<div class="det-recipe-body">'
           +'<div class="det-recipe-name">'+esc(r.n)+'</div>'
+          +warningHtml
           +'<div class="det-recipe-uses">♻️ Uses your: <strong>'+esc(s.m.join(', '))+'</strong></div>'
           +(extra.length?'<div class="det-recipe-extra">🛒 Extra needed: <strong>'+extra.slice(0,3).map(esc).join(', ')+'</strong></div>':'')
           +'<div class="det-recipe-time">⏱️ '+esc(r.t)+'</div>'
           +(r.s && r.s.length ? '<ol class="det-recipe-steps">'+r.s.slice(0,4).map(function(st){return '<li>'+esc(st)+'</li>';}).join('')+'</ol>' : '')
-          +'</div><div class="det-recipe-arrow">›</div></div>';
+          +'</div><div class="det-recipe-arrow">›</div></a>';
       }).join('')
     : '<div style="font-size:.82rem;color:#9ca3af;padding:8px 0">No recipe ideas for this item yet.</div>';
 
   document.getElementById('mo-detail').style.display = 'flex';
-  document.getElementById('mo-detail').innerHTML = '<div class="det-modal">'
+  document.getElementById('mo-detail').innerHTML = '<div class="mc" style="display:flex;flex-direction:column;padding:0">'
     // ── Header ──
     + '<div class="det-hdr">'
     + '<div class="det-hdr-top">'
@@ -983,26 +1061,24 @@ function showDetailModal(id) {
     + '</div>'
     // ── Body ──
     + '<div class="det-body">'
-    // Notes
-    + '<div class="det-section">'
-    + '<div class="det-section-title">Notes</div>'
-    + '<div class="det-notes-box">'+(it.notes ? esc(it.notes) : '<span class="det-notes-empty">Add notes about this item...</span>')+'</div>'
+    // Action buttons immediately under header
+    + '<div class="det-bottom-actions">'
+    + '<button class="det-edit-btn" data-action="edit" data-id="'+it.id+'">✏️ Edit</button>'
+    + '<button class="det-used-btn" data-action="use" data-id="'+it.id+'">✅ Mark as Used</button>'
     + '</div>'
+    // Notes
+    + (it.notes ? '<div class="det-section"><div class="det-section-title">Notes</div><div class="det-notes-box">'+esc(it.notes)+'</div></div>' : '')
     // Recipes
     + '<div class="det-section">'
     + '<div class="det-section-title"><div class="det-section-icon">'+lucideIcon('chef-hat',18)+'</div>Recipe Ideas</div>'
     + recHtml
     + '</div>'
-    // Tips
-    + '<div class="det-section">'
+    // Tips — always shown
+    + '<div class="det-section" style="padding-bottom:8px">'
     + '<div class="det-section-title"><div class="det-section-icon">'+lucideIcon('lightbulb',18)+'</div>Storage Tips</div>'
     + tipHtml
     + '</div>'
-    + '</div>'
-    // ── Footer ──
-    + '<div class="det-footer">'
-    + '<button class="det-btn-edit" data-action="edit" data-id="'+it.id+'">✏️ Edit</button>'
-    + '<button class="det-btn-delete" data-action="use" data-id="'+it.id+'">🗑️ Delete Item</button>'
+    + '<div class="detail-bottom-spacer"></div>'
     + '</div>'
     + '</div>';
   refreshIcons();
@@ -1396,6 +1472,8 @@ function navTo(pg) {
    ═══════════════════════════════════════════════════════════════ */
 document.addEventListener('click', function(e) {
   var t = e.target;
+  // Let recipe card anchor links pass through to browser
+  if (t.closest('.det-recipe-card')) return;
   function ga(attr) {
     var el = t.nodeType === 1 ? t.closest('['+attr+']') : (t.parentElement ? t.parentElement.closest('['+attr+']') : null);
     return el ? el.getAttribute(attr) : null;
