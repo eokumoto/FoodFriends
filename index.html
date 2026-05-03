@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>FoodFriends</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#a855f7;--gl:#f5f3ff;--gd:#7c3aed;--y:#f5c842;--yl:#fef9e7;--yd:#b8860b;--r:#e05252;--rl:#fdeaea;--rd:#b71c1c;--b:#5b9bd5;--bl:#e8f2fb;--w:#fff;--c:#fafaf7;--g1:#f0f0f0;--g2:#e0e0e0;--g4:#9e9e9e;--g6:#616161;--g8:#212121}
+html{font-size:16px}
+body{font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#f5f3ff 0%,#eff6ff 45%,#ffffff 100%);color:var(--g8);min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100dvh}
+.page{display:none;padding-bottom:96px}.page.active{display:block}
+.hdr{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:20px 20px 0;position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.hdr h1{font-size:1.5rem;font-weight:800}.hdr p{font-size:.8rem;color:var(--g4);margin-top:2px}
+.tabs{display:flex;gap:6px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--g6);background:var(--g1);white-space:nowrap}
+.tab.on{background:var(--g);color:var(--w)}
+.main{padding:16px;display:flex;flex-direction:column;gap:24px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec-t{font-size:1rem;font-weight:700}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--w);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid #a855f7}
+.card.u-soon{border-left-color:var(--y)}.card.u-urgent{border-left-color:var(--r)}.card.u-expired{border-left-color:var(--g4);opacity:.75}
+.card-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card-name{font-weight:700;flex:1}.card-badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.b-loc{background:var(--bl);color:var(--b)}
+.b-safe{background:#f0fdf4;color:#166534}.b-soon{background:var(--yl);color:var(--yd)}.b-urg{background:var(--rl);color:var(--rd)}.b-exp{background:var(--g1);color:var(--g6)}.b-est{background:#f3e8ff;color:#7c3aed;font-style:italic}.b-stable{background:#f0fdf4;color:#166534}
+.card-diet{font-size:.72rem;color:var(--g4);margin-bottom:4px}
+.card-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--g1)}
+.cbtn{font-size:.75rem;font-weight:600;padding:5px 10px;border-radius:8px}
+.cbtn-use{background:var(--gl);color:var(--gd)}.cbtn-edit{background:var(--g1);color:var(--g6)}.cbtn-rm{background:var(--rl);color:var(--rd)}
+.empty{font-size:.875rem;color:var(--g4);text-align:center;padding:20px 0}
+.ai-sec{background:linear-gradient(135deg,#f0faf5,#e8f2fb);border-radius:20px;padding:16px}
+.ai-hint{font-size:.85rem;color:var(--g4)}
+.ai-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ai-btn{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;font-size:.875rem;font-weight:700;background:var(--w);color:var(--g8);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ai-btn2{background:var(--yl);color:var(--yd)}
+.ai-out{margin-top:12px;background:var(--w);border-radius:14px;padding:14px;font-size:.875rem;line-height:1.6;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tip{background:var(--yl);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.85rem;border-left:3px solid var(--y)}.tip:last-child{margin-bottom:0}
+.rc{border:1px solid var(--g1);border-radius:14px;padding:14px;margin-bottom:12px}.rc:last-child{margin-bottom:0}
+.rc-name{font-size:1rem;font-weight:700;margin-bottom:2px}
+.rc-using{font-size:.78rem;color:#7c3aed;margin-bottom:6px}
+.rc-extra{font-size:.78rem;color:var(--g4);margin-bottom:6px}.rc-extra strong{color:var(--g6)}
+.rc-time{font-size:.75rem;color:var(--g4);margin-bottom:8px}
+.rc-overview{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.rc-overview li{counter-increment:s;display:flex;gap:8px;font-size:.82rem;color:var(--g6);line-height:1.4}
+.rc-overview li::before{content:counter(s);flex-shrink:0;width:18px;height:18px;background:#f3e8ff;color:#7c3aed;border-radius:50%;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rc-warn{margin-bottom:8px;font-size:.78rem;color:var(--yd);background:var(--yl);padding:6px 10px;border-radius:8px}
+.rc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rc-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:10px;font-size:.78rem;font-weight:600;text-decoration:none;transition:.15s}
+.rc-btn-google{background:var(--g1);color:var(--g6)}.rc-btn-google:hover{background:var(--g2)}
+.rc-btn-yt{background:#fee2e2;color:#dc2626}.rc-btn-yt:hover{background:#fecaca}
+.grow{display:flex;gap:8px;flex-wrap:wrap}.grow input{flex:1;min-width:160px}
+.glist{display:flex;flex-direction:column;gap:8px}
+.gi{background:var(--w);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.gchk{width:22px;height:22px;border-radius:6px;border:2px solid var(--g2);background:var(--w);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.75rem}
+.gname{flex:1;font-size:.9rem;font-weight:600}
+.gloc{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bl);color:var(--b)}
+.grm{font-size:.8rem;color:var(--g4);padding:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:14px;font-size:.875rem;font-weight:700;border:none}
+.btn-p{background:var(--g);color:#fff}
+.btn-g{background:var(--g1);color:var(--g6)}
+.btn-add{width:40px;height:40px;border-radius:999px;background:var(--g);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inp{width:100%;padding:10px 12px;border:1.5px solid var(--g2);border-radius:8px;font-size:.9rem;background:var(--w);outline:none}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+.inp.err{border-color:var(--r)}
+.sel{padding:10px 12px;border:1.5px solid var(--g2);border-radius:8px;font-size:.9rem;background:var(--w);outline:none;cursor:pointer}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fl{font-size:.875rem;font-weight:600}.fh{font-size:.75rem;color:var(--g4)}.fe{font-size:.75rem;color:var(--r);min-height:16px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--g1);color:var(--g6);border:1.5px solid transparent}
+.tag.on{background:#f5f3ff;color:#7c3aed;border-color:#a855f7}
+.mt8{margin-top:8px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top)}
+.mc{background:var(--w);border-radius:20px 20px 0 0;padding:20px 20px 0;width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;padding-bottom:0}
+.mc-w{max-height:85dvh}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mt{font-size:1.1rem;font-weight:800}
+.mx{width:40px;height:40px;border-radius:999px;background:var(--g1);color:var(--g6);font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.mf{position:sticky;bottom:0;background:var(--w);padding:12px 0 calc(28px + env(safe-area-inset-bottom));display:flex;gap:10px;margin-top:8px}.mf .btn{flex:1}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g8);color:#fff;padding:10px 16px;border-radius:16px;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:300;max-width:calc(100vw - 32px);text-align:center;display:flex;align-items:center;gap:10px;white-space:normal}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.toast-msg{flex:1;text-align:left}
+.toast-edit{background:rgba(255,255,255,.2);color:#fff;border:none;padding:5px 10px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.toast-edit:hover{background:rgba(255,255,255,.35)}
+@media(min-width:480px){.mc{border-radius:20px;margin:auto;max-height:80dvh}.mo{align-items:center;padding:20px}}
+
+.scard{background:var(--w);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid #a855f7;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:box-shadow .15s,transform .2s;position:relative;overflow:hidden}
+.scard:hover{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.scard:active{transform:scale(.99)}
+.scard.u-warn{border-left-color:var(--y)}.scard.u-urgent{border-left-color:var(--r)}
+.scard.u-unsafe{border-left-color:var(--r);background:#fff5f5}
+.scard-inner{display:flex;justify-content:space-between;align-items:center;width:100%;transition:transform .2s}
+.scard-name{font-weight:700;font-size:.95rem}
+.scard-exp{font-size:.78rem;color:var(--g4)}
+.scard-exp.x-warn{color:var(--yd)}.scard-exp.x-urg{color:var(--rd)}
+.scard-action{position:absolute;right:0;top:0;bottom:0;width:100px;background:#ef4444;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;border-radius:0 14px 14px 0;transform:translateX(100%);transition:transform .2s}
+.scard.swiped .scard-inner{transform:translateX(-100px)}
+.scard.swiped .scard-action{transform:translateX(0)}
+.det-loc{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:600;color:#7c3aed;background:#f5f3ff;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.det-exp{font-size:.9rem;margin-bottom:4px}.det-exp-label{font-weight:700}
+.det-est{font-size:.75rem;color:#7c3aed;font-style:italic;margin-bottom:12px}
+.det-diet{font-size:.78rem;color:var(--g4);margin-bottom:12px}
+.det-acts{display:flex;gap:8px;margin-bottom:20px}
+.det-acts .btn{flex:1;padding:10px 12px;font-size:.82rem}
+.det-sec{margin-bottom:16px}
+.det-sec-t{font-size:.9rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+
+
+/* ── Settings redesign ── */
+
+/* ── Page layout ── */
+.pg-hdr{padding:28px 24px 0}
+.pg-hdr-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pg-hdr-text{flex:1}
+.pg-title{font-size:2.5rem;font-weight:800;color:#111827;line-height:1.1;margin-bottom:6px}
+.pg-sub{font-size:.9rem;color:#8a8a8a;margin-bottom:0}
+.pg-body{padding:20px}
+.fab{width:56px;height:56px;border-radius:50%;background:#d8b4fe;color:#1e1e1e;font-size:1.8rem;font-weight:400;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(168,85,247,.25);flex-shrink:0;transition:.15s;margin-top:4px}
+.fab:hover{background:#c084fc;transform:scale(1.05)}
+.fab:active{transform:scale(.95)}
+
+/* ── Filter card ── */
+.filter-card{background:#ffffff;border-radius:24px;padding:18px 22px;margin-bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.ftab{position:relative;height:92px;border-radius:8px;border:0.5px solid #c7c7c7;background:#ffffff;color:#111827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 6px 10px;cursor:pointer;transition:.15s;font-family:inherit}
+.ftab:hover:not(.on){background:#f9fafb}
+.ftab-icon{width:auto;height:auto;background:transparent !important;border-radius:0;color:currentColor;display:flex;align-items:center;justify-content:center}
+.ftab-label{font-size:14px;font-weight:500;color:currentColor;white-space:nowrap}
+.ftab.on[data-f="all"]{background:#ead7ff;border-color:#b88cff}
+.ftab.on[data-f="fridge"]{background:#6b48b5;border-color:#6b48b5;color:#fff}
+.ftab.on[data-f="freezer"]{background:#3278b8;border-color:#3278b8;color:#fff}
+.ftab.on[data-f="pantry"]{background:#82708a;border-color:#82708a;color:#fff}
+
+/* ── Inventory card ── */
+.inv-card{background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:6px}
+.inv-empty{text-align:center;padding:32px 16px;color:#9ca3af;font-size:.9rem}
+.inv-empty-sub{font-size:.8rem;color:#c4c4c4;margin-top:4px}
+
+/* ── Inventory item row ── */
+.inv-row{display:flex;align-items:center;padding:14px 16px;border-radius:14px;background:#f9fafb;cursor:pointer;transition:background .12s;position:relative;overflow:hidden;border:1px solid #f0f0f5}
+.inv-row:hover{background:#f3f4f6}
+.inv-row:active{background:#ede9fe}
+.inv-bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.inv-bar.loc-fridge{background:#6b48b5}
+.inv-bar.loc-freezer{background:#3278b8}
+.inv-bar.loc-pantry{background:#82708a}
+.inv-name{flex:1;font-size:.95rem;font-weight:700;color:#111827;padding-left:8px}
+.inv-exp{font-size:.85rem;font-weight:600;white-space:nowrap;padding-left:12px}
+.inv-exp.exp-red{color:#ef4444}
+.inv-exp.exp-yellow{color:#d97706}
+.inv-exp.exp-normal{color:#6b7280}
+.inv-exp.exp-stable{color:#9ca3af}
+.inv-est{font-size:.7rem;color:#a78bfa}
+.inv-foot{text-align:right;font-size:.68rem;color:#c4c4c4;padding:4px 8px 0;font-style:italic}
+
+/* ── Grocery add bar ── */
+.gro-add-bar{display:flex;gap:10px;margin-bottom:14px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.gro-add-inp{flex:1;border:none;outline:none;font-size:.9rem;font-family:inherit;color:#111827;background:transparent;min-width:0}
+.gro-add-inp::placeholder{color:#9ca3af}
+.gro-add-btn{background:#d8b4fe;color:#1e1e1e;border:none;border-radius:10px;padding:8px 18px;font-size:.875rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:.15s}
+.gro-add-btn:hover{background:#c084fc}
+.gro-add-btn:active{transform:scale(.97)}
+.gro-card{background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:8px}
+.gro-empty{text-align:center;padding:28px 16px}
+.gro-empty-box{border:1.5px dashed #d1d5db;border-radius:14px;padding:24px 16px;margin:0 auto;max-width:300px}
+.gro-empty-title{font-size:.95rem;font-weight:600;color:#6b7280}
+.gro-empty-sub{font-size:.8rem;color:#c4c4c4;margin-top:4px}
+.gro-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #f0e8f0;transition:.12s}
+.gro-row:hover{background:#faf8ff}
+.gro-chk{width:20px;height:20px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;font-size:.7rem}
+.gro-chk:hover{border-color:#a855f7}
+.gro-text{flex:1}
+.gro-name{font-size:.9rem;font-weight:700;color:#111827}
+.gro-note{font-size:.78rem;color:#9ca3af;margin-top:1px}
+.gro-rm{color:#c4c4c4;font-size:.85rem;padding:4px;cursor:pointer;transition:.15s}
+.gro-rm:hover{color:#ef4444}
+
+/* ── Nav redesign ── */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:72px;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:9999;padding:0 4px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6b7280;font-size:12px;font-weight:700;border-radius:12px;margin:6px 2px;transition:.15s;cursor:pointer;opacity:1;visibility:visible}
+.ni.on{color:#7c3aed;background:#f3e8ff}
+.ni svg,.ni span,.ni i{pointer-events:none}
+.ni span{display:block;line-height:1}
+.nav-icon{font-size:20px;line-height:1;display:block}
+.set-page-bg{background:linear-gradient(180deg,#f5f3ff 0%,#eff6ff 45%,#ffffff 100%);min-height:calc(100dvh - 64px)}
+.set-page-hdr{padding:24px 24px 0}
+.set-page-title{display:flex;align-items:center;gap:12px;font-size:2.75rem;font-weight:800;color:#111827;margin-bottom:4px;line-height:1.1}
+.set-page-title .sph-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--g6)}
+.set-page-sub{font-size:.88rem;color:#8a8a8a;margin-bottom:0;padding-left:54px}
+.set-back{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:#6b7280;padding:0 0 8px;cursor:pointer;background:none;border:none}
+.set-back:hover{color:var(--g8)}
+
+/* Hub nav card */
+.set-hub{background:#ffffff;border-radius:24px;margin:32px 20px 0;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden}
+.set-hub-row{display:flex;align-items:center;gap:16px;padding:24px 28px;min-height:112px;cursor:pointer;transition:background .12s;border-bottom:1px solid #eef0f4}
+.set-hub-row:last-child{border-bottom:none}
+.set-hub-row:hover{background:#faf8ff}
+.set-hub-row:active{background:#f0f0fa}
+.set-hub-icon{width:52px;height:52px;border-radius:16px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.set-hub-text{flex:1}
+.set-hub-title{font-size:1.25rem;font-weight:800;color:#111827}
+.set-hub-desc{font-size:1rem;color:#8a8a8a;margin-top:3px;line-height:1.3}
+.set-hub-arrow{color:#c4b5fd;margin-left:auto}
+
+/* Subpage card */
+.set-card{background:#ffffff;border-radius:20px;margin:0 20px 16px;padding:22px 24px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.set-card-title{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:700;color:var(--g8);margin-bottom:6px}
+.set-card-title .sc-icon{font-size:1rem}
+.set-card-desc{font-size:.78rem;color:var(--g4);margin-bottom:14px;line-height:1.5}
+
+/* Pill buttons (notification timings) */
+.set-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.set-pill{padding:10px 20px;border-radius:999px;font-size:.88rem;font-weight:600;background:#f3f4f6;color:#4b5563;border:1.5px solid #e5e7eb;cursor:pointer;transition:.15s}
+.set-pill.on{background:#f3e8ff;color:#7c3aed;border-color:#c4b5fd}
+.set-pill:hover:not(.on){background:#e8e8ee}
+
+/* Custom days row */
+.set-custom-row{display:flex;align-items:center;gap:8px}
+.set-custom-row .inp{flex:1;max-width:180px}
+.set-custom-row .btn{padding:9px 18px;border-radius:999px;background:#d8b4fe;color:#fff;font-size:.82rem}
+
+/* Chips (dietary/allergy) */
+.set-chips{display:flex;flex-wrap:wrap;gap:8px;min-height:28px;margin-bottom:12px}
+.set-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;background:#ede9fe;color:#7c3aed}
+.set-chip button{background:none;border:none;color:#7c3aed;cursor:pointer;font-size:.72rem;padding:0;line-height:1;opacity:.7}
+.set-chip button:hover{opacity:1}
+.set-chip.allergy{background:#fef3c7;color:#92400e}
+.set-chip.allergy button{color:#92400e}
+.set-empty{font-size:.78rem;color:var(--g4);font-style:italic;padding:4px 0}
+
+/* Add row (input + button) */
+.set-add-row{display:flex;gap:8px;align-items:center}
+.set-add-row .inp{flex:1;border-radius:999px;padding:9px 16px;font-size:.82rem}
+.set-add-row .btn{padding:9px 18px;border-radius:999px;background:#d8b4fe;color:#fff;font-size:.82rem;font-weight:700}
+
+/* Search dropdown */
+.set-search{position:relative;margin-bottom:8px}
+.set-search .inp{width:100%;border-radius:999px;padding:9px 16px;font-size:.82rem}
+.set-dd{position:absolute;top:100%;left:0;right:0;background:var(--w);border:1.5px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px;max-height:200px;overflow-y:auto;z-index:10;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.set-dd-item{padding:10px 16px;font-size:.85rem;cursor:pointer;transition:.1s}
+.set-dd-item:hover{background:#f5f3ff;color:#7c3aed}
+.set-dd-item.add-new{color:#7c3aed;font-weight:600}
+
+/* Toggle (purple) */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.toggle-label{font-size:.875rem;font-weight:600;flex:1}
+.toggle-desc{font-size:.75rem;color:var(--g4);margin-top:2px;line-height:1.4}
+.toggle{position:relative;width:48px;height:28px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:#d1d5db;border-radius:14px;cursor:pointer;transition:.2s}
+.toggle-track::before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:var(--w);border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle input:checked+.toggle-track{background:#a855f7}
+.toggle input:checked+.toggle-track::before{transform:translateX(20px)}
+
+/* Section header in subpages */
+.set-section-header{font-size:1.1rem;font-weight:800;margin-bottom:16px;padding-bottom:8px;border-bottom:1.5px solid var(--g1);display:flex;align-items:center;gap:8px}
+
+/* Notification status badges */
+.notif-status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+.notif-status.granted{background:#dcfce7;color:#166534}
+.notif-status.denied{background:var(--rl);color:var(--rd)}
+.notif-status.default{background:var(--yl);color:var(--yd)}
+.notif-status.unsupported{background:var(--g1);color:var(--g6)}
+.notif-preview{margin-top:16px}
+.notif-preview-t{font-size:.82rem;font-weight:600;color:var(--g6);margin-bottom:8px}
+.notif-item{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#faf5ff;border-radius:12px;margin-bottom:6px;font-size:.82rem}
+.notif-item .ni-icon{font-size:1.1rem}.notif-item .ni-text{flex:1;color:var(--g8)}.notif-item .ni-when{font-size:.72rem;color:var(--g4)}
+
+.allergen-warn{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--rl);color:var(--rd);margin-top:6px}
+
+
+/* ── Detail modal redesign ── */
+.det-modal{background:var(--w);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:96dvh;height:96dvh;display:flex;flex-direction:column;overflow:hidden}
+.det-hdr{background:linear-gradient(135deg,#e9d5ff 0%,#c4b5fd 100%);padding:20px 20px 24px;flex-shrink:0;position:relative}
+.det-hdr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.det-hdr-name{font-size:1.6rem;font-weight:800;color:#1e1b4b;line-height:1.2;flex:1;padding-right:12px}
+.det-close{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.7);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#4b5563;flex-shrink:0}
+.det-close:hover{background:rgba(255,255,255,.9)}
+.det-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;margin-bottom:0}
+.det-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+.det-pill-loc{background:rgba(255,255,255,.7);color:#4b5563}
+.det-pill-amt{background:#f3f4f6;color:#374151}
+.det-exp-date{font-size:.85rem;color:#374151;margin-bottom:8px;display:flex;align-items:center;gap:6px;line-height:1.35}
+.det-exp-status{font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:12px;line-height:1.35}
+.det-exp-status.exp-red{color:#dc2626}
+.det-exp-status.exp-yellow{color:#d97706}
+.det-exp-status.exp-ok{color:#059669}
+.det-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;display:flex;flex-direction:column;gap:16px}
+.det-section{display:flex;flex-direction:column;gap:10px}
+.det-section-title{font-size:.95rem;font-weight:700;color:#111827;display:flex;align-items:center;gap:8px}
+.det-section-icon{width:32px;height:32px;border-radius:10px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.det-notes-box{background:#f9fafb;border-radius:12px;padding:12px 14px;font-size:.85rem;color:#374151;line-height:1.5;min-height:60px}
+.det-notes-empty{color:#9ca3af;font-style:italic}
+.det-recipe-card{text-decoration:none;color:inherit;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.12s}
+.det-recipe-card:hover{box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.det-recipe-icon{width:36px;height:36px;border-radius:10px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.det-recipe-body{flex:1;min-width:0}
+.det-recipe-name{font-size:.9rem;font-weight:700;color:#111827;margin-bottom:3px}
+.det-recipe-uses{font-size:.75rem;color:#059669;margin-bottom:2px}
+.det-recipe-extra{font-size:.75rem;color:#6b7280;margin-bottom:2px}
+.det-recipe-time{font-size:.72rem;color:#9ca3af;margin-bottom:4px}.det-recipe-steps{list-style:none;counter-reset:rs;display:flex;flex-direction:column;gap:2px;margin-top:4px}.det-recipe-steps li{counter-increment:rs;display:flex;gap:6px;font-size:.72rem;color:#6b7280;line-height:1.4}.det-recipe-steps li::before{content:counter(rs);flex-shrink:0;width:16px;height:16px;background:#f3e8ff;color:#7c3aed;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.det-recipe-arrow{color:#c4b5fd;font-size:1rem;flex-shrink:0;margin-top:2px}.det-recipe-card *{text-decoration:none}
+.det-tip-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.det-tip-num{width:24px;height:24px;border-radius:50%;background:#f3e8ff;color:#7c3aed;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.det-tip-text{font-size:.83rem;color:#374151;line-height:1.5}
+.det-footer{display:flex;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f0f0f5;flex-shrink:0}
+.det-btn-edit{flex:1;padding:14px;border-radius:14px;background:#f3e8ff;color:#7c3aed;font-size:.9rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.det-btn-edit:hover{background:#ede9fe}
+.det-btn-delete{flex:1;padding:14px;border-radius:14px;background:#fef2f2;color:#dc2626;font-size:.9rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.det-btn-delete:hover{background:#fee2e2}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="pg-dash" class="page active">
+    <div class="pg-hdr">
+      <div class="pg-hdr-top"><div class="pg-hdr-text"><h1 class="pg-title">FoodFriends</h1><p class="pg-sub">Track your food items and expiration dates</p></div><button class="fab" id="btn-add">+</button></div>
+    </div>
+    <div class="pg-body">
+      <div id="tabs" class="filter-card"></div>
+      <div id="inv-list" class="inv-card"></div>
+    </div>
+  </div>
+  <div id="pg-gro" class="page">
+    <div class="pg-hdr">
+      <div class="pg-hdr-top"><div class="pg-hdr-text"><h1 class="pg-title">Grocery List</h1><p class="pg-sub">Add items to buy at the store</p></div></div>
+    </div>
+    <div class="pg-body">
+      <div class="gro-add-bar">
+        <input type="text" id="gro-inp" class="gro-add-inp" placeholder="Type item name (chicken, salt, milk…)" autocomplete="off">
+        <button id="btn-gro-add" class="gro-add-btn">Add</button>
+      </div>
+      <div id="gro-list" class="gro-card"></div>
+    </div>
+  </div>
+  <div id="pg-set" class="page">
+    <div class="set-page-bg"><div id="settings-content" style="padding-bottom:80px"></div></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+<div id="mo-add" class="mo" style="display:none"></div>
+<div id="mo-edit" class="mo" style="display:none"></div>
+<div id="mo-rec" class="mo" style="display:none"></div>
+<div id="mo-detail" class="mo" style="display:none"></div>
+<div id="mo-about" class="mo" style="display:none"></div>
+<div id="toast" class="toast"></div>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   STATE — single source of truth
+   ═══════════════════════════════════════════════════════════════ */
+var groceryItems = [];
+var inventoryItems = [];
+var filter = 'all';
+/* ═══════════════════════════════════════════════════════════════
+   SETTINGS STATE
+   ═══════════════════════════════════════════════════════════════ */
+var userSettings = { dietaryPreferences: [], allergies: [], strictMode: true, swipeEnabled: true, notifEnabled: false, notifTimings: ['1'], notifCustomDays: 0, notifPermission: 'default' };
+
+function loadSettings() {
+  try { userSettings = JSON.parse(localStorage.getItem('fm_settings')) || { dietaryPreferences: [], allergies: [], strictMode: true, swipeEnabled: true, notifEnabled: false, notifTimings: ['1'], notifCustomDays: 0, notifPermission: 'default' }; }
+  catch(e) { userSettings = { dietaryPreferences: [], allergies: [], strictMode: true, swipeEnabled: true, notifEnabled: false, notifTimings: ['1'], notifCustomDays: 0, notifPermission: 'default' }; }
+}
+function saveSettings() {
+  localStorage.setItem('fm_settings', JSON.stringify(userSettings));
+}
+
+var editId = null;
+var editOrigLoc = null;
+var editOrigExp = null;
+var editExpManual = false;
+
+/* ═══════════════════════════════════════════════════════════════
+   PERSISTENCE
+   ═══════════════════════════════════════════════════════════════ */
+function loadData() {
+  try { groceryItems = JSON.parse(localStorage.getItem('fm_g')) || []; } catch(e) { groceryItems = []; }
+  try { inventoryItems = JSON.parse(localStorage.getItem('fm_i')) || []; } catch(e) { inventoryItems = []; }
+}
+function saveData() {
+  localStorage.setItem('fm_g', JSON.stringify(groceryItems));
+  localStorage.setItem('fm_i', JSON.stringify(inventoryItems));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+function localDate(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function today() { return localDate(new Date()); }
+var _tt;
+var _lastToastEditId = null;
+function toast(m, editId) {
+  var e = document.getElementById('toast');
+  _lastToastEditId = editId || null;
+  if (editId) {
+    e.innerHTML = '<span class="toast-msg">'+m+'</span><button class="toast-edit" data-action="toast-edit">Edit</button>';
+  } else {
+    e.innerHTML = '<span class="toast-msg">'+esc(m)+'</span>';
+  }
+  e.classList.add('on');
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){ e.classList.remove('on'); _lastToastEditId=null; }, 3500);
+}
+
+
+/* Lucide icon helpers */
+function lucideIcon(name, size, color) {
+  size = size || 24;
+  color = color || '#a855f7';
+  return '<i data-lucide="'+name+'" style="width:'+size+'px;height:'+size+'px;color:'+color+'"></i>';
+}
+function lucideIconWrap(name, size) {
+  return '<div style="width:52px;height:52px;background:#f3e8ff;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + lucideIcon(name, size || 28, '#a855f7') + '</div>';
+}
+function refreshIcons() {
+  if (window.lucide) lucide.createIcons();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOCATION AUTO-CLASSIFY
+   ═══════════════════════════════════════════════════════════════ */
+var LOC_FREEZE = ['frozen','ice cream','popsicle','sorbet','gelato'];
+var LOC_PANTRY = ['salt','sugar','flour','oil','vinegar','honey','jam','jelly','peanut butter','nutella','cereal','oat','granola','cracker','chip','cookie','biscuit','candy','chocolate','coffee','tea','canned','bean','lentil','chickpea','soup','broth','stock','bread','loaf','bun','roll','tortilla','wrap','onion','garlic','potato','sweet potato','yam','squash','pumpkin','pasta','noodle','spaghetti','rice','spice','cumin','paprika','oregano','thyme','cinnamon','soy sauce','shoyu','miso','sesame oil','cornstarch','baking soda','baking powder','maple syrup','ketchup','mustard','hot sauce','sriracha','dried','jerky','ramen','couscous','quinoa','wine','beer','soda'];
+var LOC_FRIDGE = ['milk','egg','eggs','cheese','yogurt','butter','cream','tofu','tempeh','chicken','beef','pork','lamb','turkey','fish','salmon','tuna','shrimp','seafood','bacon','ham','sausage','deli','lunch meat','hot dog','spinach','lettuce','kale','arugula','chard','greens','broccoli','cauliflower','carrot','celery','cucumber','pepper','zucchini','mushroom','berry','strawberry','blueberry','raspberry','grape','melon','watermelon','peach','plum','nectarine','mango','herb','basil','cilantro','parsley','mint','dill','juice','smoothie','kombucha','hummus','guacamole','dressing','mayo','mayonnaise','leftovers','apple','banana','orange','lemon','lime','avocado','tomato','corn'];
+
+function classifyLoc(name) {
+  var n = name.toLowerCase();
+  if (LOC_FREEZE.some(function(w){return n.indexOf(w)!==-1})) return 'freezer';
+  if (LOC_FRIDGE.some(function(w){return n.indexOf(w)!==-1})) return 'fridge';
+  if (LOC_PANTRY.some(function(w){return n.indexOf(w)!==-1})) return 'pantry';
+  return 'fridge';
+}
+var LOC_LABEL = {fridge:'🧊 Fridge', freezer:'❄️ Freezer', pantry:'🗄️ Pantry'};
+function locLabel(l) { return LOC_LABEL[l]||l; }
+
+/* ═══════════════════════════════════════════════════════════════
+   EXPIRY ESTIMATION
+   ═══════════════════════════════════════════════════════════════ */
+var S = 9999; // stable / won't expire
+var EX = {
+  salt:[S,S,S],sugar:[S,S,S],flour:[180,365,180],'baking soda':[S,S,S],'baking powder':[365,365,365],
+  oil:[S,S,S],vinegar:[S,S,S],honey:[S,S,S],'soy sauce':[S,S,S],shoyu:[S,S,S],miso:[365,365,180],
+  'maple syrup':[365,S,365],ketchup:[180,S,180],mustard:[365,S,365],'hot sauce':[S,S,S],sriracha:[S,S,S],
+  spice:[S,S,S],cumin:[S,S,S],paprika:[S,S,S],oregano:[S,S,S],thyme:[S,S,S],cinnamon:[S,S,S],cornstarch:[S,S,S],
+  coffee:[180,S,180],tea:[S,S,S],rice:[5,S,S],pasta:[5,S,S],noodle:[5,S,S],
+  dried:[S,S,S],jerky:[90,S,90],ramen:[S,S,S],couscous:[S,S,S],quinoa:[S,S,S],
+  bean:[5,365,S],lentil:[5,365,S],chickpea:[5,365,S],canned:[S,S,S],
+  milk:[7,90,1],egg:[21,365,7],eggs:[21,365,7],
+  chicken:[2,90,1],beef:[3,120,1],pork:[4,120,1],lamb:[3,120,1],turkey:[2,90,1],
+  fish:[2,90,1],salmon:[2,90,1],tuna:[2,90,1],shrimp:[2,90,1],seafood:[2,90,1],
+  bacon:[7,120,7],ham:[5,60,1],sausage:[3,60,1],
+  bread:[7,90,5],loaf:[7,90,5],bun:[5,60,3],roll:[5,60,3],tortilla:[14,180,14],
+  spinach:[5,180,1],lettuce:[7,180,1],kale:[7,180,1],arugula:[5,180,1],greens:[5,180,1],
+  broccoli:[7,180,1],cauliflower:[7,180,1],carrot:[21,180,7],celery:[14,180,1],
+  cucumber:[7,60,2],zucchini:[7,180,2],mushroom:[7,180,1],corn:[5,180,3],
+  pepper:[10,180,3],tomato:[7,60,4],
+  apple:[21,180,7],banana:[7,90,4],orange:[21,90,7],lemon:[21,90,7],lime:[21,90,7],
+  avocado:[5,90,3],mango:[5,90,3],peach:[5,90,3],plum:[5,90,3],nectarine:[5,90,3],
+  berry:[5,180,1],strawberry:[5,180,1],blueberry:[10,180,1],raspberry:[5,180,1],grape:[14,90,2],
+  melon:[7,180,3],watermelon:[7,180,3],
+  cheese:[21,90,7],yogurt:[14,60,1],butter:[30,180,7],cream:[14,60,1],
+  tofu:[5,90,1],tempeh:[7,180,1],hummus:[7,60,1],guacamole:[3,60,1],salsa:[14,60,180],
+  juice:[7,90,7],smoothie:[3,90,1],
+  herb:[7,90,2],basil:[7,90,2],cilantro:[7,90,2],parsley:[7,90,2],mint:[7,90,2],dill:[7,90,2],
+  onion:[30,180,30],garlic:[30,180,30],potato:[21,90,14],'sweet potato':[14,90,14],
+  leftovers:[4,90,1],jam:[180,S,180],jelly:[180,S,180],'peanut butter':[180,S,180],
+  cereal:[180,S,180],oat:[S,S,S],granola:[90,S,90],cracker:[90,S,90],chip:[30,S,30],
+  cookie:[14,180,14],chocolate:[180,S,180],candy:[S,S,S],wine:[S,S,S],beer:[180,S,180],soda:[S,S,S]
+};
+function exDays(name,loc) {
+  var n=name.toLowerCase(), idx={fridge:0,freezer:1,pantry:2}[loc]||0;
+  for (var k in EX) { if (n.indexOf(k)!==-1) { var v=EX[k][idx]; return (v!=null)?v:7; } }
+  return 7;
+}
+function exDate(name,loc) { var d=exDays(name,loc); if(d>=S)d=S; var dt=new Date(); dt.setDate(dt.getDate()+d); return localDate(dt); }
+function daysTo(ds) { var t=new Date();t.setHours(0,0,0,0); var p=ds.split('-'); var e=new Date(+p[0],+p[1]-1,+p[2]);e.setHours(0,0,0,0); return Math.round((e-t)/86400000); }
+function isStable(ds) { return daysTo(ds)>=S-30; }
+function exLabel(ds) { if(isStable(ds))return"Won't expire"; var d=daysTo(ds); if(d<0)return'Expired'; if(d===0)return'Expires today'; if(d===1)return'Expires tomorrow'; return'Expires in '+d+' days'; }
+function urgCls(ds) { if(isStable(ds))return''; var d=daysTo(ds); if(d<0)return'u-urgent'; if(d<=3)return'u-urgent'; if(d<=7)return'u-warn'; return''; }
+function badgeCls(ds) { if(isStable(ds))return'b-stable'; var d=daysTo(ds); if(d<0)return'b-exp'; if(d<=1)return'b-urg'; if(d<=3)return'b-soon'; return'b-safe'; }
+function isSoon(ds) { if(isStable(ds))return false; var d=daysTo(ds); return d>=0&&d<=5; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPO CORRECTION
+   ═══════════════════════════════════════════════════════════════ */
+var FOODS = ['chicken','beef','pork','lamb','turkey','fish','salmon','tuna','shrimp','bacon','ham','sausage','milk','eggs','egg','cheese','yogurt','butter','cream','tofu','tempeh','bread','spinach','lettuce','kale','arugula','broccoli','cauliflower','carrot','celery','cucumber','pepper','zucchini','mushroom','tomato','apple','banana','orange','lemon','lime','avocado','mango','peach','plum','grape','strawberry','blueberry','raspberry','melon','watermelon','onion','garlic','potato','rice','pasta','noodle','flour','sugar','salt','oil','vinegar','honey','oat','cereal','granola','chocolate','coffee','tea','juice','corn','basil','cilantro','parsley','mint','dill','thyme','oregano','cinnamon','ginger','hummus','salsa','tortilla','quinoa','lentil','bean','bagel','waffle','muffin','croissant','pretzel','pita','scone','donut','pancake','cracker','chip','cookie','biscuit','candy','jam','jelly','mayo','ketchup','mustard','relish','pickles','olives','capers','anchovies','sardines','crab','lobster','clam','mussel','oyster','squid','octopus','venison','bison','duck','quail','rabbit','goat','veal','liver','kidney','tripe','chorizo','pepperoni','salami','prosciutto','tofu','seitan','jackfruit','tempeh','edamame','miso','kimchi','sauerkraut','kombucha','kefir','cottage cheese','ricotta','mozzarella','parmesan','cheddar','gouda','brie','feta','goat cheese','cream cheese','sour cream','whipped cream','half and half','almond milk','oat milk','soy milk','coconut milk'];
+var REGIONAL = ['shoyu','miso','tofu','tempeh','naan','roti','paneer','ghee','kimchi','gochujang','sriracha','tahini','halloumi','prosciutto','pancetta','chorizo','mozzarella','parmesan','ricotta','brie','feta','edamame','daikon','bok choy','shiitake','udon','soba','ramen','wonton','gyoza','couscous','bulgur','harissa','turmeric','cardamom','saffron','tamarind','lemongrass','hoisin','mirin','dashi','nori','wasabi','ponzu','yuzu','matcha','taro','plantain','yuca','jicama','tomatillo','jalapeno','chipotle','adobo','pho','satay','curry','masala','biryani','dal','samosa','chutney'];
+
+function editDist(a,b) {
+  if(a===b)return 0; var m=a.length,n=b.length; if(!m)return n; if(!n)return m;
+  var d=[]; for(var i=0;i<=m;i++){d[i]=[i]} for(var j=0;j<=n;j++){d[0][j]=j}
+  for(var i=1;i<=m;i++)for(var j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function fixTypo(input) {
+  var lo=input.toLowerCase().trim();
+  if(REGIONAL.some(function(r){return lo===r||lo.indexOf(r)!==-1})) return {original:input, suggestion:null};
+  if(FOODS.some(function(f){return lo===f||lo.indexOf(f)!==-1})) return {original:input, suggestion:null};
+  var best=null,bd=999;
+  for(var i=0;i<FOODS.length;i++){var f=FOODS[i]; if(Math.abs(lo.length-f.length)>2)continue; var d=editDist(lo,f); if(d<bd&&d<=2){bd=d;best=f}}
+  if(best&&bd<=2) return {original:input, suggestion:best.charAt(0).toUpperCase()+best.slice(1)};
+  return {original:input, suggestion:null};
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   RENDER — called after EVERY state change
+   ═══════════════════════════════════════════════════════════════ */
+function renderAll() {
+  renderTabs();
+  renderInventory();
+  renderGroceryList();
+  renderSettings();
+  refreshIcons();
+}
+
+function renderTabs() {
+  var tabIcons = {
+    all:     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    fridge:  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="10" y1="6" x2="10" y2="8"/><line x1="10" y1="14" x2="10" y2="18"/></svg>',
+    freezer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 15-8-3-8 3"/><path d="m20 9-8 3-8-3"/><path d="m3 7 2 1 2-1"/><path d="m17 7 2 1 2-1"/><path d="m3 17 2-1 2 1"/><path d="m17 17 2-1 2 1"/></svg>',
+    pantry:  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>'
+  };
+  var tabs = [
+    {k:'all', label:'All Items', bg:'ic-all'},
+    {k:'fridge', label:'Fridge', bg:'ic-fridge'},
+    {k:'freezer', label:'Freezer', bg:'ic-freezer'},
+    {k:'pantry', label:'Pantry', bg:'ic-pantry'}
+  ];
+  document.getElementById('tabs').innerHTML = tabs.map(function(t){
+    var active = filter===t.k;
+    return '<button class="ftab'+(active?' on':'')+'" data-f="'+t.k+'">'
+      +'<div class="ftab-icon">'+tabIcons[t.k]+'</div>'
+      +'<span class="ftab-label">'+t.label+'</span></button>';
+  }).join('');
+}
+
+function renderInventory() {
+  var el = document.getElementById('inv-list');
+  var items = filter==='all' ? inventoryItems : inventoryItems.filter(function(i){return i.loc===filter});
+  items = items.slice().sort(function(a,b){
+    var da = isStable(a.exp) ? 99999 : daysTo(a.exp);
+    var db = isStable(b.exp) ? 99999 : daysTo(b.exp);
+    return da - db;
+  });
+  if (!items.length) {
+    var emptyMsgs = {all:'No food items added yet.', fridge:'No fridge items yet.', freezer:'No freezer items yet.', pantry:'No pantry items yet.'};
+    el.innerHTML = '<div class="inv-empty">'+(emptyMsgs[filter]||'No items yet.')+'<div class="inv-empty-sub">Tap + to add an item</div></div>';
+    return;
+  }
+  var hasEst = items.some(function(i){ return i.est && !isStable(i.exp); });
+  el.innerHTML = items.map(invRowHtml).join('')
+    + (hasEst ? '<div class="inv-foot">* estimated expiration</div>' : '');
+}
+
+function simpleCardHtml(it) { return invRowHtml(it); }
+
+function invRowHtml(it) {
+  var locClass = 'loc-' + it.loc;
+  var d = isStable(it.exp) ? 99999 : daysTo(it.exp);
+  var expClass = 'exp-normal';
+  var expText = exLabel(it.exp);
+  if (it.unsafe) { expClass = 'exp-red'; expText = 'Unsafe storage'; }
+  else if (isStable(it.exp)) { expClass = 'exp-stable'; }
+  else if (d < 0) { expClass = 'exp-red'; }
+  else if (d <= 3) { expClass = 'exp-red'; }
+  else if (d <= 7) { expClass = 'exp-yellow'; }
+  // Shorten label for list view
+  if (!it.unsafe && !isStable(it.exp) && d >= 0) {
+    if (d === 0) expText = 'Today';
+    else if (d === 1) expText = 'Tomorrow';
+    else expText = d + ' days left';
+  }
+  var est = (it.est && !isStable(it.exp)) ? '*' : '';
+  var swipeEnabled = userSettings.swipeEnabled !== false;
+  return '<div class="inv-row" data-id="'+it.id+'">'
+    +'<div class="inv-bar '+locClass+'"></div>'
+    +'<div class="inv-name" data-action="detail" data-id="'+it.id+'">'+esc(it.name)+'</div>'
+    +'<div class="inv-exp '+expClass+'" data-action="detail" data-id="'+it.id+'">'+expText+est+'</div>'
+    +(swipeEnabled?'<div class="scard-action" data-action="swipe-use" data-id="'+it.id+'">Used</div>':'')
+    +'</div>';
+}
+
+
+var settingsSubpage = null; // null = hub, 'about' | 'diet' | 'notif' | 'prefs'
+
+function renderSettings() {
+  var el = document.getElementById('settings-content');
+  if (!el) return;
+  if (settingsSubpage === 'about') return renderSettingsAbout(el);
+  if (settingsSubpage === 'diet') return renderSettingsDiet(el);
+  if (settingsSubpage === 'notif') return renderSettingsNotif(el);
+  if (settingsSubpage === 'prefs') return renderSettingsPrefs(el);
+  // Hub view
+  el.innerHTML = '<div class="set-page-hdr">'
+    + '<div class="set-page-title">' + lucideIcon('settings', 42, '#4b5563') + '<span>Settings</span></div>'
+    + '<div class="set-page-sub">Manage your preferences and notifications</div>'
+    + '</div>'
+    + '<div class="set-hub">'
+    + '<div class="set-hub-row" data-action="set-nav" data-page="notif">'
+    + lucideIconWrap('bell')
+    + '<div class="set-hub-text"><div class="set-hub-title">Expiration Notifications</div><div class="set-hub-desc">Manage when you get notified about expiring food</div></div>'
+    + '<span class="set-hub-arrow">' + lucideIcon('chevron-right', 22, '#c4b5fd') + '</span></div>'
+    + '<div class="set-hub-row" data-action="set-nav" data-page="diet">'
+    + lucideIconWrap('salad')
+    + '<div class="set-hub-text"><div class="set-hub-title">Dietary & Allergies</div><div class="set-hub-desc">Manage dietary preferences, allergies, and recipe settings</div></div>'
+    + '<span class="set-hub-arrow">' + lucideIcon('chevron-right', 22, '#c4b5fd') + '</span></div>'
+    + '<div class="set-hub-row" data-action="set-nav" data-page="about">'
+    + lucideIconWrap('info')
+    + '<div class="set-hub-text"><div class="set-hub-title">About</div><div class="set-hub-desc">Information about food expiration dates</div></div>'
+    + '<span class="set-hub-arrow">' + lucideIcon('chevron-right', 22, '#c4b5fd') + '</span></div>'
+    + '</div>';
+}
+
+function settingsBackBtn() {
+  return '<button class="set-back" data-action="set-back">' + lucideIcon('arrow-left', 16, '#6b7280') + ' Back to Settings</button>';
+}
+
+function renderSettingsAbout(el) {
+  el.innerHTML = '<div class="set-page-hdr">'
+    + settingsBackBtn()
+    + '<div class="set-page-title">' + lucideIcon('info', 36, '#4b5563') + '<span>About</span></div>'
+    + '<div class="set-page-sub">Information about food expiration dates</div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="set-card-title"><span class="sc-icon" style="width:28px;height:28px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center">' + lucideIcon('info', 16, '#3b82f6') + '</span>About Food Expiration Dates</div>'
+    + '<div class="set-card-desc">Items with an asterisk (*) next to the expiration date have <strong>estimated expiration dates</strong> based on typical shelf life. You can edit these dates at any time to reflect the actual expiration date on your product.</div>'
+    + '</div>';
+}
+
+function renderSettingsDiet(el) {
+  var dp = userSettings.dietaryPreferences || [];
+  var al = userSettings.allergies || [];
+  var sm = userSettings.strictMode !== false;
+
+  var dpChips = dp.length
+    ? dp.map(function(p){ return '<span class="set-chip">'+esc(p)+'<button data-action="rm-pref" data-val="'+esc(p)+'">\u00D7</button></span>'; }).join('')
+    : '<span class="set-empty">No dietary preferences added.</span>';
+  var alChips = al.length
+    ? al.map(function(a){ return '<span class="set-chip allergy">'+esc(a)+'<button data-action="rm-allergy" data-val="'+esc(a)+'">\u00D7</button></span>'; }).join('')
+    : '<span class="set-empty">No allergies added.</span>';
+
+  el.innerHTML = '<div class="set-page-hdr">'
+    + settingsBackBtn()
+    + '<div class="set-page-title">' + lucideIcon('salad', 36, '#4b5563') + '<span>Dietary & Allergies</span></div>'
+    + '<div class="set-page-sub">Manage your dietary preferences and restrictions</div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="set-card-title">' + lucideIcon('leaf', 18, '#a855f7') + ' Dietary Preferences</div>'
+    + '<div class="set-chips">' + dpChips + '</div>'
+    + '<div class="set-search"><input type="text" id="pref-inp" class="inp" placeholder="Add dietary preference (e.g. Keto)" autocomplete="off"><div id="pref-dd" class="set-dd" style="display:none"></div></div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="set-card-title">' + lucideIcon('triangle-alert', 18, '#f59e0b') + ' Allergies</div>'
+    + '<div class="set-chips">' + alChips + '</div>'
+    + '<div class="set-search"><input type="text" id="allergy-inp" class="inp" placeholder="Add allergy (e.g. Nuts, Dairy)" autocomplete="off"><div id="allergy-dd" class="set-dd" style="display:none"></div></div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="set-card-title">' + lucideIcon('chef-hat', 18, '#a855f7') + ' Recipe Preferences</div>'
+    + '<div class="toggle-row"><div><div class="toggle-label">Only show safe recipes</div>'
+    + '<div class="toggle-desc">When on, recipes with restricted ingredients are hidden. When off, they show with warnings.</div></div>'
+    + '<label class="toggle"><input type="checkbox" id="strict-toggle"'+(sm?' checked':'')+' data-action="toggle-strict"><span class="toggle-track"></span></label>'
+    + '</div></div>';
+}
+
+function renderSettingsNotif(el) {
+  var nt = userSettings.notifTimings || ['1'];
+
+  el.innerHTML = '<div class="set-page-hdr">'
+    + settingsBackBtn()
+    + '<div class="set-page-title">' + lucideIcon('bell', 36, '#4b5563') + '<span>Notifications</span></div>'
+    + '<div class="set-page-sub">Manage expiration notifications</div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="set-card-title">Notify me when food expires soon</div>'
+    + '<div class="set-card-desc">Get notified when food items are close to their expiration date</div>'
+    + '<div class="set-pills">'
+    + '<button class="set-pill'+(nt.indexOf('1')!==-1?' on':'')+'" data-action="toggle-timing" data-val="1">1 day before</button>'
+    + '<button class="set-pill'+(nt.indexOf('2')!==-1?' on':'')+'" data-action="toggle-timing" data-val="2">2 days before</button>'
+    + '<button class="set-pill'+(nt.indexOf('3')!==-1?' on':'')+'" data-action="toggle-timing" data-val="3">3 days before</button>'
+    + '<button class="set-pill'+(nt.indexOf('0')!==-1?' on':'')+'" data-action="toggle-timing" data-val="0">Day of</button>'
+    + '</div>'
+    + '<div class="set-custom-row"><input type="number" id="notif-custom-days" class="inp" min="0" max="30" placeholder="Custom days (0\u201330)" value="'+(userSettings.notifCustomDays||'')+'">'
+    + '<button class="btn" data-action="set-custom-days" style="padding:9px 18px;border-radius:999px;background:#d8b4fe;color:#fff;font-size:.82rem;font-weight:700">Set</button></div>'
+    + '</div>';
+}
+
+function renderSettingsPrefs(el) {
+  var sw = userSettings.swipeEnabled !== false;
+  el.innerHTML = '<div class="set-page-hdr">'
+    + settingsBackBtn()
+    + '<div class="set-page-title">' + lucideIcon('settings', 36, '#4b5563') + '<span>App Preferences</span></div>'
+    + '<div class="set-page-sub">Customize app behavior</div>'
+    + '</div>'
+    + '<div class="set-card">'
+    + '<div class="toggle-row"><div><div class="toggle-label">Enable swipe actions</div>'
+    + '<div class="toggle-desc">Swipe left on items to quickly mark as used.</div></div>'
+    + '<label class="toggle"><input type="checkbox" id="swipe-toggle"'+(sw?' checked':'')+' data-action="toggle-swipe"><span class="toggle-track"></span></label>'
+    + '</div></div>';
+}
+
+
+var PREF_SUGGESTIONS = ['Vegetarian','Vegan','Gluten-free','Dairy-free','Keto','Low-carb','High-protein','Pescatarian','Halal','Kosher','Mediterranean','Low-sodium','Low-sugar'];
+var ALLERGY_SUGGESTIONS = ['Peanuts','Tree nuts','Dairy','Eggs','Soy','Wheat','Gluten','Shellfish','Fish','Sesame'];
+
+function showSearchDropdown(inputId, ddId, suggestions, existing, addAction) {
+  var inp = document.getElementById(inputId);
+  var dd = document.getElementById(ddId);
+  if (!inp || !dd) return;
+  var q = inp.value.trim().toLowerCase();
+  if (!q) { dd.style.display = 'none'; return; }
+  var matches = suggestions.filter(function(s) {
+    return s.toLowerCase().indexOf(q) !== -1 && !existing.some(function(e){ return e.toLowerCase() === s.toLowerCase(); });
+  });
+  var exactMatch = suggestions.some(function(s){ return s.toLowerCase() === q; }) || existing.some(function(e){ return e.toLowerCase() === q; });
+  var html = matches.map(function(s) {
+    return '<div class="set-dd-item" data-action="' + addAction + '" data-val="' + esc(s) + '">' + esc(s) + '</div>';
+  }).join('');
+  if (!exactMatch && q.length > 0) {
+    var cap = q.charAt(0).toUpperCase() + q.slice(1);
+    html += '<div class="set-dd-item add-new" data-action="' + addAction + '" data-val="' + esc(cap) + '">+ Add \u201C' + esc(cap) + '\u201D</div>';
+  }
+  if (html) { dd.innerHTML = html; dd.style.display = 'block'; } else { dd.style.display = 'none'; }
+}
+
+
+function renderGroceryList() {
+  var el = document.getElementById('gro-list');
+  if (!groceryItems.length) {
+    el.innerHTML = '<div class="gro-empty"><div class="gro-empty-box"><div class="gro-empty-title">No grocery items</div><div class="gro-empty-sub">Click the + button to add items</div></div></div>';
+    return;
+  }
+  el.innerHTML = groceryItems.map(function(it){
+    return '<div class="gro-row" data-id="'+it.id+'">'
+      +'<button class="gro-chk" data-action="gcheck" data-id="'+it.id+'"></button>'
+      +'<div class="gro-text"><div class="gro-name">'+esc(it.name)+'</div>'
+      +(it.notes?'<div class="gro-note">'+esc(it.notes)+'</div>':'')
+      +'</div>'
+      +'<button class="gro-rm" data-action="grm" data-id="'+it.id+'">&times;</button>'
+      +'</div>';
+  }).join('');
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   ACTIONS — mutate state, save, renderAll
+   ═══════════════════════════════════════════════════════════════ */
+
+// Grocery
+// Pending typo correction state
+var pendingTypoCorrection = null;
+
+function addGrocery(name) {
+  var result = fixTypo(name);
+  if (result.suggestion && result.suggestion.toLowerCase() !== name.toLowerCase()) {
+    // Show confirmation instead of auto-correcting
+    pendingTypoCorrection = {original: name, suggestion: result.suggestion};
+    showTypoConfirmation(name, result.suggestion);
+    return;
+  }
+  doAddGrocery(name);
+}
+
+function doAddGrocery(name) {
+  var loc = classifyLoc(name);
+  groceryItems = groceryItems.concat([{id:uid(), name:name, loc:loc}]);
+  saveData(); renderAll();
+  hideTypoConfirmation();
+}
+
+function showTypoConfirmation(original, suggestion) {
+  var el = document.getElementById('gro-list');
+  var banner = document.getElementById('typo-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'typo-banner';
+    banner.style.cssText = 'background:#f3e8ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:.85rem;display:flex;flex-direction:column;gap:8px;';
+    el.parentNode.insertBefore(banner, el);
+  }
+  banner.style.display = 'flex';
+  banner.innerHTML = '<div style="color:#5b21b6;font-weight:600">Did you mean "'+esc(suggestion)+'" instead of "'+esc(original)+'"?</div>'
+    + '<div style="display:flex;gap:8px">'
+    + '<button class="btn btn-p" data-action="typo-yes" style="flex:1;padding:8px 12px;font-size:.8rem">Yes, use "'+esc(suggestion)+'"</button>'
+    + '<button class="btn btn-g" data-action="typo-no" style="flex:1;padding:8px 12px;font-size:.8rem">No, keep "'+esc(original)+'"</button>'
+    + '</div>';
+}
+
+function hideTypoConfirmation() {
+  var banner = document.getElementById('typo-banner');
+  if (banner) banner.style.display = 'none';
+  pendingTypoCorrection = null;
+}
+
+function checkOffGrocery(id) {
+  var it = groceryItems.filter(function(i){return i.id===id})[0];
+  if (!it) return;
+  // Show checkmark animation
+  var btn = document.querySelector('[data-action="gcheck"][data-id="'+id+'"]');
+  if (btn) { btn.style.background='#a855f7'; btn.style.borderColor='#a855f7'; btn.style.color='#fff'; btn.textContent='✓'; }
+  var row = btn ? btn.closest('.gi') : null;
+  if (row) row.style.opacity='0.4';
+  // After brief delay, move to inventory
+  var name=it.name, loc=it.loc;
+  setTimeout(function(){
+    var newId = uid();
+    var expDate = exDate(name,loc);
+    var newItem = {id:newId, name:name, loc:loc, exp:expDate, est:true, diet:[], amt:'', added:today()};
+    inventoryItems = inventoryItems.concat([newItem]);
+    groceryItems = groceryItems.filter(function(i){return i.id!==id});
+    saveData(); renderAll();
+    var expLbl = exLabel(expDate);
+    var star = isStable(expDate) ? '' : '*';
+    toast('✅ '+esc(name)+' → '+locLabel(loc)+' ('+expLbl+star+')', newId);
+  }, 300);
+}
+
+function removeGrocery(id) {
+  groceryItems = groceryItems.filter(function(i){return i.id!==id});
+  saveData(); renderAll();
+}
+
+// Inventory
+function useItem(id) {
+  var it = inventoryItems.filter(function(i){return i.id===id})[0];
+  inventoryItems = inventoryItems.filter(function(i){return i.id!==id});
+  saveData(); renderAll();
+  if (it) toast('\u2705 "'+it.name+'" marked as used!');
+}
+
+function addInventoryItem(name, loc, expiry, isEst, diet, amt, notes) {
+  var newItem = {id:uid(), name:name, loc:loc, exp:expiry, est:isEst, diet:diet||[], amt:amt||'', notes:notes||'', added:today()};
+  inventoryItems = inventoryItems.concat([newItem]);
+  saveData(); renderAll();
+  toast('✅ "'+name+'" added!');
+}
+
+function editInventoryItem(id, name, loc, expiry, isEst, diet, amt, unsafe, notes) {
+  inventoryItems = inventoryItems.map(function(it){
+    if (it.id!==id) return it;
+    return {id:it.id, name:name, loc:loc, exp:expiry, est:isEst, diet:diet||[], amt:amt||'', unsafe:!!unsafe, notes:notes||'', added:it.added};
+  });
+  saveData(); renderAll();
+  toast('✏️ "'+name+'" updated!');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PANTRY SAFETY
+   ═══════════════════════════════════════════════════════════════ */
+var PANTRY_UNSAFE = ['chicken','beef','pork','lamb','turkey','fish','salmon','tuna','shrimp','seafood','bacon','ham','sausage','milk','cream','yogurt','egg','eggs','cheese','butter','tofu','tempeh','deli','lunch meat','hot dog','leftovers','guacamole','hummus','smoothie'];
+
+function isPantryUnsafe(name) {
+  var n = name.toLowerCase();
+  return PANTRY_UNSAFE.some(function(k){ return n.indexOf(k) !== -1; });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODALS
+   ═══════════════════════════════════════════════════════════════ */
+var addLocManual = false; // tracks if user manually changed location
+
+function showAddModal() {
+  addLocManual = false;
+  document.getElementById('mo-add').style.display='flex';
+  document.getElementById('mo-add').innerHTML = '<div class="mc">'
+    +'<div class="mh"><div class="mt">Add Item</div><button class="mx" data-action="close-add">\u2715</button></div>'
+    +'<div class="fg"><div class="fl">Item name *</div><input type="text" id="add-name" class="inp" placeholder="e.g. Chicken breast" autocomplete="off"><div class="fe" id="add-err"></div></div>'
+    +'<div class="fg"><div class="fl">Location <span class="fh">(auto-detected)</span></div>'
+    +'<select id="add-loc" class="sel">'
+    +'<option value="fridge">\u{1F9CA} Fridge</option>'
+    +'<option value="freezer">\u2744\uFE0F Freezer</option>'
+    +'<option value="pantry">\u{1F5C4}\uFE0F Pantry</option>'
+    +'</select></div>'
+    +'<div class="fg"><div class="fl">Expiration date <span class="fh">(leave blank to auto-estimate)</span></div><input type="date" id="add-exp" class="inp"></div>'
+    +'<div class="fg"><div class="fl">Amount <span class="fh">(optional)</span></div><input type="text" id="add-amt" class="inp" placeholder="e.g. 1 pack, 2 bagels, half gallon" autocomplete="off"></div>'
+    +'<div class="fg"><div class="fl">Notes <span class="fh">(optional)</span></div><textarea id="add-notes" class="inp" rows="2" placeholder="e.g. opened on Monday, leftovers, organic, bought at Costco" style="resize:vertical"></textarea></div>'
+    +'<div class="mf"><button class="btn btn-g" data-action="close-add">Cancel</button><button class="btn btn-p" data-action="save-add">Save Item</button></div>'
+    +'</div>';
+  setTimeout(function(){document.getElementById('add-name').focus()},100);
+}
+
+function showEditModal(id) {
+  var it = inventoryItems.filter(function(i){return i.id===id})[0];
+  if (!it) return;
+  editId = id;
+  editOrigLoc = it.loc;
+  editOrigExp = it.exp;
+  editExpManual = !it.est;
+  document.getElementById('mo-edit').style.display='flex';
+
+  document.getElementById('mo-edit').innerHTML = '<div class="mc">'
+    +'<div class="mh"><div class="mt">Edit Item</div><button class="mx" data-action="close-edit">✕</button></div>'
+    +'<div class="fg"><div class="fl">Item name *</div><input type="text" id="ed-name" class="inp" value="'+esc(it.name)+'"><div class="fe" id="ed-err"></div></div>'
+    +'<div class="fg"><div class="fl">Location</div><select id="ed-loc" class="sel"><option value="fridge"'+(it.loc==='fridge'?' selected':'')+'>🧊 Fridge</option><option value="freezer"'+(it.loc==='freezer'?' selected':'')+'>❄️ Freezer</option><option value="pantry"'+(it.loc==='pantry'?' selected':'')+'>🗄️ Pantry</option></select><div id="ed-loc-warn" class="fe"></div></div>'
+    +'<div class="fg"><div class="fl">Expiration date <span class="fh" id="ed-exp-hint"></span></div><input type="date" id="ed-exp" class="inp" value="'+(isStable(it.exp)?'':it.exp)+'"></div>'
+    +'<div class="fg"><div class="fl">Amount <span class="fh">(optional)</span></div><input type="text" id="ed-amt" class="inp" placeholder="e.g. 1 pack, 2 bagels" value="'+esc(it.amt||'')+'"></div>'
+    +'<div class="fg"><div class="fl">Notes <span class="fh">(optional)</span></div><textarea id="ed-notes" class="inp" rows="2" placeholder="e.g. opened on Monday, leftovers, organic" style="resize:vertical">'+esc(it.notes||'')+'</textarea></div>'
+    +'<div class="mf"><button class="btn btn-g" data-action="close-edit">Cancel</button><button class="btn btn-p" data-action="save-edit">Save Changes</button></div>'
+    +'</div>';
+  setTimeout(function(){document.getElementById('ed-name').focus()},100);
+}
+
+function formatDatePretty(dateStr) {
+  if (!dateStr) return '';
+  var parts = dateStr.split('-');
+  var d = new Date(+parts[0], +parts[1]-1, +parts[2]);
+  return d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+}
+
+function showDetailModal(id) {
+  var it = inventoryItems.filter(function(i){return i.id===id})[0];
+  if (!it) return;
+
+  var lb = exLabel(it.exp);
+  var d = isStable(it.exp) ? 99999 : daysTo(it.exp);
+  var expStatusClass = it.unsafe ? 'exp-red' : (isStable(it.exp) ? 'exp-ok' : (d < 0 ? 'exp-red' : (d <= 3 ? 'exp-red' : (d <= 7 ? 'exp-yellow' : 'exp-ok'))));
+  var expStatusText = it.unsafe ? '⚠️ Unsafe storage' : (isStable(it.exp) ? "✓ Won't expire" : (d < 0 ? '🔴 Expired' : (d === 0 ? '🔴 Expires today' : (d === 1 ? '🔴 Expires tomorrow' : (d <= 3 ? '🔴 ' + d + ' days left' : (d <= 7 ? '🟡 ' + d + ' days left' : '✓ ' + d + ' days left'))))));
+  var expDateStr = isStable(it.exp) ? '' : formatDatePretty(it.exp);
+  var estTag = (it.est && !isStable(it.exp)) ? ' <span style="font-size:.72rem;color:#7c3aed;font-weight:400">(estimated)</span>' : '';
+
+  // Location icon
+  var locIconMap = {
+    fridge: lucideIcon('refrigerator', 16, '#4b5563'),
+    freezer: lucideIcon('snowflake', 16, '#4b5563'),
+    pantry: lucideIcon('package', 16, '#4b5563')
+  };
+  var locIcon = locIconMap[it.loc] || '';
+
+  // Build tips
+  var tipText = buildSingleTip(it);
+  // Strip HTML tags from tip for clean display
+  var tipClean = tipText.replace(/<[^>]+>/g, '');
+  var tipHtml = '<div class="det-tip-item"><div class="det-tip-num">1</div><div class="det-tip-text">'+esc(tipClean)+'</div></div>';
+
+  // Build recipes
+  var expiring = inventoryItems.filter(function(i){ return isSoon(i.exp) || i.id === id; });
+  var seen = {}; var uniqueExp = [];
+  for (var i = 0; i < expiring.length; i++) {
+    if (!seen[expiring[i].id]) { seen[expiring[i].id] = 1; uniqueExp.push(expiring[i]); }
+  }
+  var recipeData = buildRecipeData(uniqueExp);
+  var recHtml = recipeData.length
+    ? recipeData.map(function(s) {
+        var r = s.r;
+        var invNames = inventoryItems.map(function(x){return x.name.toLowerCase()});
+        var extra = r.i.filter(function(ing){ return !invNames.some(function(n){ return n.indexOf(ing.toLowerCase())!==-1||ing.toLowerCase().indexOf(n)!==-1; }); });
+        var searchQ = encodeURIComponent(r.n + ' recipe');
+        return '<div class="det-recipe-card" onclick="window.open(\'https://www.google.com/search?q='+searchQ+'\',\'_blank\')" style="cursor:pointer">'
+          +'<div class="det-recipe-icon">'+lucideIcon('external-link',18)+'</div>'
+          +'<div class="det-recipe-body">'
+          +'<div class="det-recipe-name">'+esc(r.n)+'</div>'
+          +'<div class="det-recipe-uses">♻️ Uses your: <strong>'+esc(s.m.join(', '))+'</strong></div>'
+          +(extra.length?'<div class="det-recipe-extra">🛒 Extra needed: <strong>'+extra.slice(0,3).map(esc).join(', ')+'</strong></div>':'')
+          +'<div class="det-recipe-time">⏱️ '+esc(r.t)+'</div>'
+          +(r.s && r.s.length ? '<ol class="det-recipe-steps">'+r.s.slice(0,4).map(function(st){return '<li>'+esc(st)+'</li>';}).join('')+'</ol>' : '')
+          +'</div><div class="det-recipe-arrow">›</div></div>';
+      }).join('')
+    : '<div style="font-size:.82rem;color:#9ca3af;padding:8px 0">No recipe ideas for this item yet.</div>';
+
+  document.getElementById('mo-detail').style.display = 'flex';
+  document.getElementById('mo-detail').innerHTML = '<div class="det-modal">'
+    // ── Header ──
+    + '<div class="det-hdr">'
+    + '<div class="det-hdr-top">'
+    + '<div class="det-hdr-name">'+esc(it.name)+'</div>'
+    + '<button class="det-close" data-action="close-detail">✕</button>'
+    + '</div>'
+    + (expDateStr ? '<div class="det-exp-date">'+lucideIcon('calendar',16)+' <strong>'+expDateStr+'</strong>'+estTag+'</div>' : '')
+    + '<div class="det-exp-status '+expStatusClass+'">'+expStatusText+'</div>'
+    + '<div class="det-pills">'
+    + '<span class="det-pill det-pill-loc">'+locIcon+' '+{fridge:'Fridge',freezer:'Freezer',pantry:'Pantry'}[it.loc]+'</span>'
+    + (it.amt ? '<span class="det-pill det-pill-amt">'+esc(it.amt)+'</span>' : '')
+    + '</div>'
+    + '</div>'
+    // ── Body ──
+    + '<div class="det-body">'
+    // Notes
+    + '<div class="det-section">'
+    + '<div class="det-section-title">Notes</div>'
+    + '<div class="det-notes-box">'+(it.notes ? esc(it.notes) : '<span class="det-notes-empty">Add notes about this item...</span>')+'</div>'
+    + '</div>'
+    // Recipes
+    + '<div class="det-section">'
+    + '<div class="det-section-title"><div class="det-section-icon">'+lucideIcon('chef-hat',18)+'</div>Recipe Ideas</div>'
+    + recHtml
+    + '</div>'
+    // Tips
+    + '<div class="det-section">'
+    + '<div class="det-section-title"><div class="det-section-icon">'+lucideIcon('lightbulb',18)+'</div>Storage Tips</div>'
+    + tipHtml
+    + '</div>'
+    + '</div>'
+    // ── Footer ──
+    + '<div class="det-footer">'
+    + '<button class="det-btn-edit" data-action="edit" data-id="'+it.id+'">✏️ Edit</button>'
+    + '<button class="det-btn-delete" data-action="use" data-id="'+it.id+'">🗑️ Delete Item</button>'
+    + '</div>'
+    + '</div>';
+  refreshIcons();
+}
+
+// Helper: return recipe data objects (not HTML) for detail modal
+function buildRecipeData(expItems) {
+  var names = expItems.map(function(i){return i.name.toLowerCase()});
+  var dp = (userSettings.dietaryPreferences||[]);
+  var al = (userSettings.allergies||[]);
+  var vg = dp.indexOf('vegan')!==-1 || dp.indexOf('vegetarian')!==-1;
+  var DB = [
+    {k:['chicken','spinach'],n:'Chicken & Spinach Sauté',i:['Chicken','Spinach','Garlic','Olive oil','Lemon'],t:'25 min',s:['Heat oil in a pan over medium-high heat.','Season chicken and cook 6 min per side.','Remove chicken, sauté garlic, wilt spinach.','Slice chicken over spinach, squeeze lemon.']},
+    {k:['chicken','egg'],n:'Chicken Fried Rice',i:['Chicken','Eggs','Rice','Soy sauce'],t:'20 min',s:['Dice chicken and cook in a hot wok.','Push aside and scramble eggs.','Add cold rice, stir-fry 3 min.','Season with soy sauce and serve.']},
+    {k:['chicken'],n:'Quick Chicken Stir-Fry',i:['Chicken','Soy sauce','Garlic','Ginger'],t:'20 min',s:['Slice chicken thin.','Stir-fry in hot oil 5 min.','Add garlic and ginger.','Toss with soy sauce, serve over rice.']},
+    {k:['egg','spinach'],n:'Spinach Omelette',i:['Eggs','Spinach','Garlic','Olive oil'],t:'10 min',s:['Whisk eggs with salt and pepper.','Sauté spinach with garlic 1 min.','Pour eggs over, cook until set.','Fold and serve immediately.']},
+    {k:['egg','bread'],n:'French Toast',i:['Bread','Eggs','Milk','Cinnamon'],t:'12 min',s:['Whisk eggs with milk and cinnamon.','Dip bread slices in mixture.','Cook 2 min per side until golden.','Serve with syrup or fruit.']},
+    {k:['egg'],n:'Scrambled Eggs',i:['Eggs','Butter','Salt','Toast'],t:'8 min',s:['Whisk eggs with a pinch of salt.','Melt butter in pan over low heat.','Stir eggs gently until just set.','Serve on toast immediately.']},
+    {k:['bread'],n:'Garlic Toast',i:['Bread','Butter','Garlic'],t:'10 min',s:['Mix softened butter with minced garlic.','Spread on bread slices.','Bake at 375°F for 8 min until golden.']},
+    {k:['tomato'],n:'Quick Bruschetta',i:['Tomatoes','Bread','Garlic','Basil'],t:'10 min',s:['Dice tomatoes, mix with garlic and basil.','Toast bread slices.','Top with tomato mixture.','Drizzle with olive oil.']},
+    {k:['banana'],n:'Banana Pancakes',i:['Bananas','Eggs','Flour'],t:'15 min',s:['Mash bananas in a bowl.','Mix with eggs and flour.','Cook small pancakes 2 min per side.','Serve with honey or fruit.']},
+    {k:['salmon'],n:'Pan-Seared Salmon',i:['Salmon','Olive oil','Lemon','Salt'],t:'12 min',s:['Season salmon with salt and pepper.','Heat oil in pan over medium-high.','Cook skin-down 4 min, flip 3 min.','Squeeze lemon over top.']},
+    {k:['beef'],n:'Quick Beef Tacos',i:['Ground beef','Tortillas','Seasoning'],t:'15 min',s:['Brown beef in a pan over medium heat.','Add taco seasoning and stir.','Warm tortillas in a dry pan.','Fill and serve with toppings.']},
+    {k:['avocado'],n:'Avocado Toast',i:['Avocado','Bread','Lemon','Salt'],t:'5 min',s:['Toast bread until golden.','Mash avocado with lemon and salt.','Spread on toast.','Top with pepper flakes if desired.']},
+    {k:['mushroom'],n:'Garlic Mushrooms',i:['Mushrooms','Garlic','Butter','Thyme'],t:'10 min',s:['Slice mushrooms.','Melt butter in pan over medium heat.','Add mushrooms and garlic, cook 5 min.','Add thyme, season and serve.']},
+    {k:['spinach'],n:'Garlic Spinach Pasta',i:['Spinach','Pasta','Garlic','Olive oil'],t:'15 min',s:['Cook pasta per package directions.','Sauté garlic in olive oil.','Add spinach, wilt 2 min.','Toss with pasta and season.']},
+  ];
+  var scored = [];
+  for (var i=0; i<DB.length; i++) {
+    var r = DB[i];
+    if (vg && /chicken|beef|pork|fish|salmon|shrimp/.test(r.k.join(' '))) continue;
+    var allMatch = true; var matched = [];
+    for (var j=0; j<r.k.length; j++) {
+      if (!names.some(function(n){ return n.indexOf(r.k[j])!==-1; })) { allMatch=false; break; }
+      matched.push(expItems.filter(function(x){ return x.name.toLowerCase().indexOf(r.k[j])!==-1; })[0].name);
+    }
+    if (!allMatch) continue;
+    scored.push({r:r, m:matched, sc:matched.length});
+  }
+  scored.sort(function(a,b){return b.sc-a.sc});
+  var out=[],seen={};
+  for (var i=0; i<scored.length&&out.length<3; i++) {
+    if (!seen[scored[i].r.n]) { seen[scored[i].r.n]=1; out.push(scored[i]); }
+  }
+  // Fallback: generate up to 3 generic recipes using expiring items
+  var fallbackIdx = 0;
+  while (out.length < 3 && fallbackIdx < expItems.length) {
+    var fb = expItems[fallbackIdx];
+    var fbName = fb.name;
+    var fbKey = 'Quick '+fbName+' Dish';
+    if (!seen[fbKey]) {
+      seen[fbKey] = 1;
+      var isProtein = /chicken|beef|pork|fish|salmon|shrimp|egg|tofu/i.test(fbName);
+      var fbSteps = isProtein
+        ? ['Heat oil in a pan over medium-high heat.','Season '+fbName+' with salt and pepper.','Cook until done, about 6–8 minutes.','Serve with rice or bread.']
+        : ['Wash and prep the '+fbName+'.','Heat oil in a pan over medium heat.','Add '+fbName+' and cook 5–7 minutes.','Season with salt, pepper, and garlic.'];
+      out.push({r:{n:'Quick '+fbName+' Dish',i:[fbName,'Olive oil','Garlic','Salt','Pepper'],t:'15 min',s:fbSteps},m:[fbName],sc:1});
+    }
+    fallbackIdx++;
+  }
+  return out;
+}
+
+
+function buildSingleTip(it) {
+  var n = it.name.toLowerCase(), lb = exLabel(it.exp).toLowerCase(), loc = it.loc;
+  var tip;
+  if (/chicken|beef|pork|lamb|turkey|fish|salmon|shrimp/.test(n)) {
+    tip = loc === 'fridge' ? '\u{1F414} ' + it.name + ' ' + lb + '. Freeze it today if you won\'t cook it \u2014 keeps 3+ months frozen.' : '\u{1F414} ' + it.name + ' is frozen. Thaw in fridge overnight.';
+  } else if (/spinach|kale|greens/.test(n)) { tip = '\u{1F96C} ' + it.name + ' is wilting. Use in eggs, soup, pasta, or smoothies. You can blanch and freeze it.';
+  } else if (/lettuce|arugula/.test(n)) { tip = '\u{1F957} ' + it.name + ' ' + lb + '. Use in salads or wraps today \u2014 doesn\'t freeze well.';
+  } else if (/egg/.test(n)) { tip = '\u{1F95A} ' + it.name + ' ' + lb + '. Hard-boil to extend life a week, or use in omelettes/baking.';
+  } else if (/bread|loaf|bun|bagel/.test(n)) { tip = '\u{1F35E} ' + it.name + ' ' + lb + '. Freeze slices and toast from frozen!';
+  } else if (/milk/.test(n)) { tip = '\u{1F95B} ' + it.name + ' ' + lb + '. Use in oatmeal, smoothies, baking. Can freeze in portions.';
+  } else if (/banana/.test(n)) { tip = '\u{1F34C} ' + it.name + ' ' + lb + '. Peel and freeze for smoothies or banana bread.';
+  } else if (/tomato/.test(n)) { tip = '\u{1F345} ' + it.name + ' ' + lb + '. Roast into sauce and freeze in portions.';
+  } else if (/avocado/.test(n)) { tip = '\u{1F951} ' + it.name + ' ' + lb + '. Mash with lemon juice and freeze, or make guacamole.';
+  } else if (/cheese/.test(n)) { tip = '\u{1F9C0} ' + it.name + ' ' + lb + '. Hard cheeses freeze well (grate first).';
+  } else if (/yogurt/.test(n)) { tip = '\u{1F963} ' + it.name + ' ' + lb + '. Use in smoothies, dressings, or freeze into popsicles.';
+  } else if (/berry|strawberry|blueberry|raspberry/.test(n)) { tip = '\u{1F353} ' + it.name + ' ' + lb + '. Freeze on a tray then bag \u2014 perfect for smoothies.';
+  } else if (/herb|basil|cilantro|parsley|dill|mint/.test(n)) { tip = '\u{1F33F} ' + it.name + ' going fast. Blend with olive oil, freeze in ice cube trays.';
+  } else if (/mushroom/.test(n)) { tip = '\u{1F344} ' + it.name + ' ' + lb + '. Saut\u00e9 now \u2014 cooked mushrooms freeze better than raw.';
+  } else if (/cucumber/.test(n)) { tip = '\u{1F952} ' + it.name + ' ' + lb + '. Use in salads or make quick pickles with vinegar.';
+  } else if (/carrot/.test(n)) { tip = '\u{1F955} ' + it.name + ' ' + lb + '. Chop and blanch to freeze, or use in soups/stir-fries.';
+  } else if (/broccoli|cauliflower/.test(n)) { tip = '\u{1F966} ' + it.name + ' ' + lb + '. Blanch and freeze, or roast with garlic tonight.';
+  } else if (/rice/.test(n)) { tip = '\u{1F35A} ' + it.name + ' ' + lb + '. Store in an airtight container. Use in fried rice, bowls, or soup.';
+  } else if (/cream/.test(n)) { tip = '\u{1F95B} ' + it.name + ' ' + lb + '. Use in pasta sauce or soup. Heavy cream can be frozen.';
+  } else if (/tofu/.test(n)) { tip = '\u{1F9CA} ' + it.name + ' ' + lb + '. Freeze it \u2014 frozen tofu gets chewier, great for stir-fries.';
+  } else if (isStable(it.exp)) { tip = '\u2705 ' + it.name + ' is shelf-stable. No rush \u2014 store in a cool, dry place.';
+  } else {
+    tip = loc === 'fridge' ? '\u23F0 ' + it.name + ' ' + lb + '. Use today or freeze to extend life.' : '\u23F0 ' + it.name + ' ' + lb + '. Try to use it soon!';
+  }
+  return '<div class="tip">' + esc(tip) + '</div>';
+}
+
+
+function showRecipeModal() {
+  var exp = inventoryItems.filter(function(i){return isSoon(i.exp)});
+  if (!exp.length) { toast('No expiring items.'); return; }
+  document.getElementById('mo-rec').style.display='flex';
+  document.getElementById('mo-rec').innerHTML = '<div class="mc mc-w"><div class="mh"><div class="mt">🍳 Recipe Ideas</div><button class="mx" data-action="close-rec">✕</button></div><div id="rec-out">'+buildRecipeHtml(exp)+'</div></div>';
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   RECIPES + TIPS (mock AI)
+   ═══════════════════════════════════════════════════════════════ */
+function buildRecipeHtml(expItems) {
+  var names = expItems.map(function(i){return i.name.toLowerCase()});
+  var dp = (userSettings.dietaryPreferences||[]);
+  var al = (userSettings.allergies||[]);
+  var sm = userSettings.strictMode !== false;
+  var df = dp.indexOf('dairy-free')!==-1 || al.indexOf('dairy-allergy')!==-1;
+  var vg = dp.indexOf('vegan')!==-1 || dp.indexOf('vegetarian')!==-1;
+  var nutFree = al.indexOf('nut-allergy')!==-1;
+  var glutenFree = dp.indexOf('gluten-free')!==-1 || al.indexOf('gluten-allergy')!==-1;
+
+  // Helper: check if an ingredient keyword is present in expiring items
+  function has(kw) {
+    return names.some(function(n){ return n.indexOf(kw)!==-1; });
+  }
+  // Helper: get display name for a matched keyword
+  function displayName(kw) {
+    for (var i=0; i<expItems.length; i++) {
+      if (expItems[i].name.toLowerCase().indexOf(kw)!==-1) return expItems[i].name;
+    }
+    return kw.charAt(0).toUpperCase()+kw.slice(1);
+  }
+  // Helper: capitalize
+  function cap(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  // ── Recipe template database ──
+  // Each entry: ALL keys must be present in expiring items for the recipe to show.
+  // This ensures we never suggest "chicken spinach" when only chicken is expiring.
+  var DB = [
+    // 3-ingredient combos
+    {k:['chicken','rice','egg'],n:'Chicken Fried Rice',i:['Chicken','Rice','Eggs','Soy sauce','Green onions'],s:['Dice chicken, cook in hot wok.','Push aside, scramble eggs.','Add cooked rice, stir-fry 3 min.','Season with soy sauce, top with green onions.'],t:'20 min'},
+    {k:['chicken','spinach','egg'],n:'Chicken Spinach Egg Scramble',i:['Chicken','Spinach','Eggs','Garlic','Salt'],s:['Cook diced chicken until done.','Add garlic and spinach, wilt.','Pour in beaten eggs, scramble together.','Season and serve.'],t:'15 min'},
+    {k:['egg','bread','banana'],n:'Banana French Toast',i:['Bread','Eggs','Banana','Cinnamon','Maple syrup'],s:['Mash banana into beaten eggs with cinnamon.','Dip bread slices.','Cook 2 min per side.','Serve with maple syrup.'],t:'12 min'},
+    // 2-ingredient combos
+    {k:['chicken','rice'],n:'Chicken Rice Bowl',i:['Chicken','Rice','Soy sauce','Sesame oil','Green onions'],s:['Season and cook chicken (pan-fry or bake).','Cook rice.','Slice chicken over rice.','Drizzle with soy sauce and sesame oil.'],t:'25 min'},
+    {k:['chicken','spinach'],n:'Chicken & Spinach Saut\u00e9',i:['Chicken','Spinach','Garlic','Olive oil','Lemon'],s:['Season and pan-fry chicken 6 min/side.','Remove, saut\u00e9 garlic in same pan.','Wilt spinach 2 min.','Serve spinach topped with sliced chicken and lemon.'],t:'25 min'},
+    {k:['chicken','egg'],n:'Chicken Omelette',i:['Chicken','Eggs','Salt','Pepper','Olive oil'],s:['Dice and cook leftover or raw chicken.','Whisk eggs, pour into oiled pan.','Add chicken on one half.','Fold and serve.'],t:'12 min'},
+    {k:['chicken','tomato'],n:'Chicken Tomato Skillet',i:['Chicken','Tomatoes','Garlic','Olive oil','Basil'],s:['Brown chicken pieces.','Add diced tomatoes and garlic.','Simmer 15 min.','Top with fresh basil.'],t:'25 min'},
+    {k:['chicken','broccoli'],n:'Chicken Broccoli Stir-Fry',i:['Chicken','Broccoli','Soy sauce','Garlic','Ginger'],s:['Slice chicken, stir-fry until cooked.','Add broccoli florets, cook 4 min.','Add garlic, ginger, soy sauce.','Serve over rice.'],t:'20 min'},
+    {k:['chicken','pepper'],n:'Chicken Pepper Fajitas',i:['Chicken','Bell peppers','Onion','Cumin','Tortillas'],s:['Slice chicken and peppers.','Cook chicken first, then add peppers.','Season with cumin and salt.','Serve in warm tortillas.'],t:'20 min'},
+    {k:['egg','rice'],n:'Egg Fried Rice',i:['Eggs','Rice','Soy sauce','Sesame oil','Green onions'],s:['Scramble eggs in hot wok, set aside.','Add cold cooked rice, stir-fry 3 min.','Mix eggs back in.','Season with soy sauce and sesame oil.'],t:'15 min'},
+    {k:['egg','spinach'],n:'Spinach Omelette',i:['Eggs','Spinach','Garlic','Olive oil'],s:['Whisk eggs with salt and pepper.','Saut\u00e9 spinach with garlic.','Pour eggs over, cook until set.','Fold and serve.'],t:'10 min'},
+    {k:['egg','tomato'],n:'Shakshuka',i:['Eggs','Tomatoes','Onion','Garlic','Cumin'],s:['Saut\u00e9 onion and garlic.','Add diced tomatoes and cumin, simmer 10 min.','Make wells, crack eggs in.','Cover and cook until eggs set.'],t:'20 min'},
+    {k:['egg','bread'],n:'French Toast',i:['Bread','Eggs','Milk','Cinnamon'],s:['Whisk eggs with milk and cinnamon.','Dip bread slices.','Cook 2 min per side until golden.','Serve with syrup or fruit.'],t:'12 min',w:df?'Use plant milk for dairy-free.':null},
+    {k:['egg','mushroom'],n:'Mushroom Omelette',i:['Eggs','Mushrooms','Butter','Salt','Herbs'],s:['Slice and saut\u00e9 mushrooms.','Whisk eggs, pour into pan.','Add mushrooms on one half.','Fold and serve.'],t:'10 min'},
+    {k:['egg','cheese'],n:'Cheesy Scrambled Eggs',i:['Eggs','Cheese','Butter','Salt','Toast'],s:['Whisk eggs.','Cook low and slow in butter.','Fold in grated cheese at the end.','Serve on toast.'],t:'8 min'},
+    {k:['spinach','tomato'],n:'Spinach Tomato Saut\u00e9',i:['Spinach','Tomatoes','Garlic','Olive oil'],s:['Saut\u00e9 garlic in olive oil.','Add diced tomatoes, cook 3 min.','Add spinach, wilt.','Season with salt and pepper.'],t:'10 min'},
+    {k:['rice','tomato'],n:'Tomato Rice',i:['Rice','Tomatoes','Garlic','Olive oil','Basil'],s:['Saut\u00e9 garlic, add diced tomatoes.','Add rice and water.','Cook until rice is done.','Top with fresh basil.'],t:'25 min'},
+    {k:['bread','tomato'],n:'Bruschetta',i:['Bread','Tomatoes','Garlic','Basil','Olive oil'],s:['Dice tomatoes, mix with garlic and basil.','Toast bread slices.','Top with tomato mixture.','Drizzle with olive oil.'],t:'10 min'},
+    {k:['bread','avocado'],n:'Avocado Toast',i:['Bread','Avocado','Lemon','Salt','Red pepper flakes'],s:['Toast bread.','Mash avocado with lemon juice and salt.','Spread on toast.','Top with pepper flakes.'],t:'5 min'},
+    {k:['bread','banana'],n:'Banana Toast with Honey',i:['Bread','Banana','Honey','Cinnamon'],s:['Toast bread.','Slice banana on top.','Drizzle with honey.','Sprinkle cinnamon.'],t:'3 min'},
+    {k:['beef','rice'],n:'Beef Rice Bowl',i:['Ground beef','Rice','Soy sauce','Garlic','Green onions'],s:['Brown beef with garlic.','Season with soy sauce.','Serve over cooked rice.','Top with green onions.'],t:'20 min'},
+    {k:['beef','tomato'],n:'Beef Tomato Stew',i:['Beef','Tomatoes','Onion','Garlic','Potatoes'],s:['Brown beef cubes.','Add onion, garlic, diced tomatoes.','Add potatoes and water.','Simmer 30 min until tender.'],t:'40 min'},
+    {k:['pork','rice'],n:'Pork Rice Bowl',i:['Pork','Rice','Soy sauce','Ginger','Sesame oil'],s:['Slice pork thin, stir-fry.','Season with soy sauce and ginger.','Serve over rice.','Drizzle sesame oil.'],t:'20 min'},
+    {k:['salmon','lemon'],n:'Lemon Herb Salmon',i:['Salmon','Lemon','Garlic','Olive oil','Dill'],s:['Place salmon on foil.','Top with lemon slices, garlic, dill.','Drizzle oil, wrap foil.','Bake 375\u00b0F for 15 min.'],t:'20 min'},
+    {k:['salmon','rice'],n:'Salmon Rice Bowl',i:['Salmon','Rice','Soy sauce','Avocado','Sesame seeds'],s:['Cook salmon (pan-sear or bake).','Cook rice.','Flake salmon over rice.','Top with soy sauce and sesame seeds.'],t:'25 min'},
+    {k:['fish','lemon'],n:'Lemon Baked Fish',i:['Fish fillet','Lemon','Garlic','Olive oil','Herbs'],s:['Place fish on foil.','Top with lemon, garlic, herbs.','Wrap and bake 375\u00b0F 15 min.'],t:'20 min'},
+    {k:['banana','milk'],n:'Banana Smoothie',i:['Banana','Milk','Honey','Ice'],s:['Peel and break banana into blender.','Add milk and honey.','Blend until smooth.','Serve immediately.'],t:'3 min'},
+    {k:['mushroom','rice'],n:'Mushroom Rice',i:['Mushrooms','Rice','Garlic','Butter','Thyme'],s:['Saut\u00e9 sliced mushrooms with garlic.','Add rice and broth.','Cook until rice is done.','Stir in butter and thyme.'],t:'25 min'},
+    {k:['broccoli','rice'],n:'Broccoli Rice',i:['Broccoli','Rice','Garlic','Soy sauce','Sesame oil'],s:['Cook rice.','Saut\u00e9 broccoli with garlic.','Mix together.','Season with soy sauce and sesame oil.'],t:'20 min'},
+    {k:['carrot','rice'],n:'Carrot Rice Pilaf',i:['Carrots','Rice','Onion','Butter','Salt'],s:['Dice carrots and onion.','Saut\u00e9 in butter.','Add rice and water.','Cook until done.'],t:'25 min'},
+    {k:['lettuce','cucumber'],n:'Garden Salad',i:['Lettuce','Cucumber','Olive oil','Lemon','Salt'],s:['Tear lettuce, slice cucumber.','Toss together.','Dress with oil and lemon.','Season with salt.'],t:'5 min'},
+    // Single-ingredient recipes (only shown if no multi-match exists)
+    {k:['chicken'],n:'Simple Chicken Stir-Fry',i:['Chicken','Soy sauce','Garlic','Ginger','Vegetables'],s:['Slice chicken thin.','Stir-fry in hot oil 5 min.','Add garlic, ginger, any veggies.','Toss with soy sauce, serve over rice.'],t:'20 min'},
+    {k:['beef'],n:'Quick Beef Tacos',i:['Ground beef','Taco seasoning','Tortillas','Toppings'],s:['Brown beef, add seasoning.','Warm tortillas.','Fill with beef and toppings.'],t:'15 min'},
+    {k:['pork'],n:'Garlic Pork Chops',i:['Pork chops','Garlic','Olive oil','Salt','Rosemary'],s:['Season pork with garlic, salt, rosemary.','Heat oil in pan.','Cook 5 min per side.','Rest 3 min before serving.'],t:'15 min'},
+    {k:['salmon'],n:'Pan-Seared Salmon',i:['Salmon','Salt','Pepper','Olive oil','Lemon'],s:['Season salmon with salt and pepper.','Heat oil, cook skin-down 4 min.','Flip, cook 3 min more.','Squeeze lemon over top.'],t:'12 min'},
+    {k:['fish'],n:'Pan-Fried Fish',i:['Fish fillet','Flour','Salt','Olive oil','Lemon'],s:['Pat fish dry, dust with flour and salt.','Pan-fry in oil 3 min per side.','Squeeze lemon.','Serve immediately.'],t:'10 min'},
+    {k:['egg'],n:'Scrambled Eggs',i:['Eggs','Butter','Salt','Toast'],s:['Whisk eggs with a pinch of salt.','Melt butter in pan over low heat.','Add eggs, stir gently until just set.','Serve on toast.'],t:'8 min'},
+    {k:['bread'],n:'Garlic Toast',i:['Bread','Butter','Garlic','Parsley'],s:['Mix softened butter with minced garlic and parsley.','Spread on bread slices.','Bake at 375\u00b0F for 8 min.'],t:'12 min'},
+    {k:['rice'],n:'Simple Fried Rice',i:['Rice','Soy sauce','Sesame oil','Garlic','Vegetables'],s:['Heat oil, saut\u00e9 garlic.','Add cold cooked rice, stir-fry 3 min.','Add any vegetables.','Season with soy sauce and sesame oil.'],t:'15 min'},
+    {k:['tomato'],n:'Quick Tomato Sauce',i:['Tomatoes','Garlic','Olive oil','Basil','Salt'],s:['Saut\u00e9 garlic in olive oil.','Add diced tomatoes, simmer 15 min.','Season with salt.','Stir in fresh basil. Serve over pasta.'],t:'20 min'},
+    {k:['spinach'],n:'Garlic Saut\u00e9ed Spinach',i:['Spinach','Garlic','Olive oil','Lemon','Salt'],s:['Heat oil, saut\u00e9 garlic 30 sec.','Add spinach, toss until wilted.','Squeeze lemon.','Season with salt.'],t:'5 min'},
+    {k:['banana'],n:'Banana Pancakes',i:['Bananas','Eggs','Flour','Baking powder'],s:['Mash bananas.','Mix with eggs, flour, baking powder.','Cook small pancakes 2 min per side.','Serve with honey or fruit.'],t:'15 min'},
+    {k:['avocado'],n:'Guacamole',i:['Avocado','Lime','Salt','Onion','Cilantro'],s:['Mash avocado.','Mix in lime juice, diced onion, cilantro.','Season with salt.','Serve with chips or on toast.'],t:'5 min'},
+    {k:['mushroom'],n:'Garlic Mushrooms',i:['Mushrooms','Garlic','Butter','Thyme','Salt'],s:['Slice mushrooms.','Saut\u00e9 in butter with garlic.','Add thyme, cook until golden.','Season and serve as a side.'],t:'10 min'},
+    {k:['broccoli'],n:'Roasted Broccoli',i:['Broccoli','Olive oil','Garlic','Salt','Lemon'],s:['Cut into florets.','Toss with oil, garlic, salt.','Roast at 425\u00b0F for 20 min.','Squeeze lemon before serving.'],t:'25 min'},
+    {k:['carrot'],n:'Honey Glazed Carrots',i:['Carrots','Butter','Honey','Salt'],s:['Slice carrots.','Saut\u00e9 in butter.','Add honey, cook until glazed.','Season with salt.'],t:'15 min'},
+    {k:['cucumber'],n:'Cucumber Salad',i:['Cucumber','Rice vinegar','Sesame oil','Sesame seeds','Salt'],s:['Slice cucumber thin.','Toss with vinegar, sesame oil, salt.','Top with sesame seeds.','Chill and serve.'],t:'5 min'},
+    {k:['milk'],n:'Hot Chocolate',i:['Milk','Cocoa powder','Sugar','Vanilla'],s:['Heat milk in a pot.','Whisk in cocoa and sugar.','Add a splash of vanilla.','Serve warm.'],t:'5 min'},
+    {k:['yogurt'],n:'Yogurt Parfait',i:['Yogurt','Granola','Honey','Fruit'],s:['Layer yogurt in a glass.','Add granola.','Drizzle honey.','Top with any fruit.'],t:'3 min'},
+    {k:['cheese'],n:'Grilled Cheese',i:['Bread','Cheese','Butter'],s:['Butter bread on outside.','Place cheese between slices.','Cook in pan 2 min per side.','Serve hot.'],t:'8 min'},
+    {k:['pepper'],n:'Stuffed Peppers',i:['Bell peppers','Rice','Onion','Garlic','Tomato sauce'],s:['Cut tops off peppers, remove seeds.','Mix cooked rice with onion and garlic.','Stuff peppers, top with sauce.','Bake 375\u00b0F for 25 min.'],t:'35 min'},
+    {k:['lettuce'],n:'Lettuce Wraps',i:['Lettuce','Any protein','Soy sauce','Garlic','Ginger'],s:['Cook protein with garlic and ginger.','Season with soy sauce.','Spoon into lettuce cups.','Serve immediately.'],t:'15 min'},
+    {k:['lemon'],n:'Lemon Vinaigrette',i:['Lemon','Olive oil','Mustard','Honey','Salt'],s:['Juice the lemon.','Whisk with olive oil, mustard, honey.','Season with salt.','Use on any salad.'],t:'3 min'}
+  ];
+
+  // ── Score recipes: ALL keys must match expiring items ──
+  var scored = [];
+  for (var i=0; i<DB.length; i++) {
+    var r = DB[i];
+    // Dietary filter
+    if (vg && /chicken|beef|pork|fish|salmon|lamb|shrimp|turkey/.test(r.k.join(' '))) continue;
+    // Check ALL keys are present in expiring items
+    var allMatch = true;
+    var matched = [];
+    for (var j=0; j<r.k.length; j++) {
+      if (!has(r.k[j])) { allMatch = false; break; }
+      matched.push(displayName(r.k[j]));
+    }
+    if (!allMatch) continue;
+    scored.push({r:r, m:matched, sc:matched.length});
+  }
+  // Sort: more matched ingredients first
+  scored.sort(function(a,b){ return b.sc - a.sc; });
+
+  // Pick top 3 unique recipes, preferring multi-ingredient
+  var out = [], seen = {};
+  for (var i=0; i<scored.length && out.length<3; i++) {
+    if (!seen[scored[i].r.n]) { seen[scored[i].r.n]=1; out.push(scored[i]); }
+  }
+
+  // ── Fallback: generate dynamic recipes for unmatched combos ──
+  if (out.length < 3) {
+    // Find expiring ingredient names not yet used in a recipe
+    var usedKeys = {};
+    out.forEach(function(o){ o.r.k.forEach(function(k){ usedKeys[k]=1; }); });
+    var unused = [];
+    for (var i=0; i<names.length; i++) {
+      var found = false;
+      for (var k in usedKeys) { if (names[i].indexOf(k)!==-1) { found=true; break; } }
+      if (!found) unused.push(expItems[i]);
+    }
+    // Generate combos of 2 from unused, then singles
+    var combos = [];
+    for (var i=0; i<unused.length; i++) {
+      for (var j=i+1; j<unused.length && combos.length<5; j++) {
+        combos.push([unused[i], unused[j]]);
+      }
+    }
+    for (var i=0; i<unused.length; i++) combos.push([unused[i]]);
+
+    for (var c=0; c<combos.length && out.length<3; c++) {
+      var combo = combos[c];
+      var cnames = combo.map(function(x){return x.name});
+      var title = cnames.length > 1
+        ? cap(cnames[0]) + ' & ' + cap(cnames[1]) + ' Skillet'
+        : 'Quick ' + cap(cnames[0]) + ' Dish';
+      if (seen[title]) continue;
+      seen[title] = 1;
+      var isProtein = /chicken|beef|pork|lamb|turkey|fish|salmon|shrimp|tofu|egg/i.test(cnames.join(' '));
+      var steps = [];
+      if (isProtein) {
+        steps.push('Prep and cut ' + cnames[0].toLowerCase() + ' into pieces.');
+        steps.push('Cook ' + cnames[0].toLowerCase() + ' in a hot pan with oil until done.');
+        if (cnames.length > 1) steps.push('Add ' + cnames[1].toLowerCase() + ' and cook 3-4 min.');
+        steps.push('Season with salt, pepper, and garlic.');
+        steps.push('Serve hot, over rice or with bread.');
+      } else {
+        steps.push('Prep all ingredients: wash and cut as needed.');
+        steps.push('Heat oil in a pan over medium heat.');
+        steps.push('Add ' + cnames.join(' and ').toLowerCase() + ', cook 5-8 min.');
+        steps.push('Season with salt, pepper, and a squeeze of lemon.');
+      }
+      out.push({
+        r: {n:title, i:cnames.concat(['Oil','Salt','Pepper','Garlic']), s:steps, t:'15 min', w:null},
+        m: cnames,
+        sc: cnames.length
+      });
+    }
+  }
+
+  if (!out.length) return '<div class="empty">No recipe ideas for these items yet.</div>';
+
+  // Allergen detection keywords
+  var ALLERGEN_MAP = {
+    'peanuts': ['peanut','peanuts'],
+    'tree nuts': ['almond','walnut','cashew','pecan','pistachio','hazelnut','macadamia','nut','nuts'],
+    'dairy': ['milk','cheese','butter','cream','yogurt','parmesan','mozzarella','ricotta','whey','dairy'],
+    'dairy-free': ['milk','cheese','butter','cream','yogurt','parmesan','mozzarella','ricotta','whey','dairy'],
+    'eggs': ['egg','eggs'],
+    'soy': ['soy','soy sauce','tofu','tempeh','edamame','miso'],
+    'wheat': ['wheat','flour','bread','tortilla','crouton','breadcrumb'],
+    'gluten': ['gluten','flour','bread','pasta','noodle','tortilla','crouton','breadcrumb','wheat','barley','rye'],
+    'gluten-free': ['gluten','flour','bread','pasta','noodle','tortilla','wheat','barley','rye'],
+    'shellfish': ['shrimp','crab','lobster','clam','mussel','oyster','shellfish'],
+    'fish': ['fish','salmon','tuna','anchovy','sardine','cod','tilapia'],
+    'sesame': ['sesame','tahini']
+  };
+
+  function detectAllergens(ingredients) {
+    var warnings = [];
+    var restrictions = dp.concat(al);
+    for (var r = 0; r < restrictions.length; r++) {
+      var restriction = restrictions[r].toLowerCase();
+      var keywords = ALLERGEN_MAP[restriction];
+      if (!keywords) keywords = [restriction];
+      for (var i = 0; i < ingredients.length; i++) {
+        var ing = ingredients[i].toLowerCase();
+        for (var k = 0; k < keywords.length; k++) {
+          if (ing.indexOf(keywords[k]) !== -1) {
+            var label = restrictions[r];
+            if (warnings.indexOf(label) === -1) warnings.push(label);
+          }
+        }
+      }
+    }
+    return warnings;
+  }
+
+  // Filter or tag recipes based on strictMode
+  var finalOut = [];
+  for (var i = 0; i < out.length; i++) {
+    var allergens = detectAllergens(out[i].r.i);
+    out[i].allergens = allergens;
+    if (sm && allergens.length > 0) continue; // strict mode: skip
+    finalOut.push(out[i]);
+  }
+
+  if (!finalOut.length) return '<div class="empty">No recipes match your dietary settings. Try adjusting in Settings.</div>';
+
+  return finalOut.map(function(s) {
+    var r = s.r;
+    // Compute which ingredients come from inventory vs extra needed
+    var invNames = inventoryItems.map(function(x){return x.name.toLowerCase()});
+    var fromInv = [];
+    var extra = [];
+    for (var i = 0; i < r.i.length; i++) {
+      var ing = r.i[i];
+      var ingLo = ing.toLowerCase();
+      var inInventory = invNames.some(function(n){ return n.indexOf(ingLo)!==-1 || ingLo.indexOf(n)!==-1; });
+      if (inInventory) fromInv.push(ing); else extra.push(ing);
+    }
+    // Allergen warnings
+    var allergenHtml = '';
+    if (s.allergens && s.allergens.length) {
+      allergenHtml = '<div style="margin-bottom:8px">' + s.allergens.map(function(a){
+        return '<span class="allergen-warn">\u{1F534} Contains '+esc(a)+'</span>';
+      }).join(' ') + '</div>';
+    }
+    // Search URLs
+    var searchQ = encodeURIComponent(r.n + ' recipe');
+    var googleUrl = 'https://www.google.com/search?q=' + searchQ;
+    var ytUrl = 'https://www.youtube.com/results?search_query=' + searchQ;
+    // Overview: trim to 3-4 steps
+    var overview = r.s.slice(0, 4);
+
+    return '<div class="rc">'
+      +'<div class="rc-name">'+esc(r.n)+'</div>'
+      +'<div class="rc-using">\u267B\uFE0F Uses your: <strong>'+esc(s.m.join(', '))+'</strong></div>'
+      +(extra.length ? '<div class="rc-extra">\u{1F6D2} Extra needed: <strong>'+extra.map(esc).join(', ')+'</strong></div>' : '')
+      +'<div class="rc-time">\u23F1\uFE0F '+esc(r.t)+'</div>'
+      +allergenHtml
+      +'<ol class="rc-overview">'+overview.map(function(st){return '<li>'+esc(st)+'</li>'}).join('')+'</ol>'
+      +'<div class="rc-btns">'
+      +'<a class="rc-btn rc-btn-google" href="'+googleUrl+'" target="_blank" rel="noopener">\u{1F50D} View full recipe</a>'
+      +'<a class="rc-btn rc-btn-yt" href="'+ytUrl+'" target="_blank" rel="noopener">\u25B6\uFE0F YouTube tutorial</a>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+}
+/* showTips removed — tips now appear inside detail modal via buildSingleTip() */
+
+/* ═══════════════════════════════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════════════════════════════ */
+var currentPage = 'dash';
+function renderNav() {
+  var navEl = document.getElementById('nav');
+  if (!navEl) { console.error('Nav element not found'); return; }
+  navEl.innerHTML =
+    '<button class="ni' + (currentPage==='dash' ? ' on' : '') + '" data-nav="dash">'
+    + lucideIcon('refrigerator', 22, currentPage==='dash' ? '#7c3aed' : '#9ca3af')
+    + '<span>Food</span></button>'
+    + '<button class="ni' + (currentPage==='gro' ? ' on' : '') + '" data-nav="gro">'
+    + lucideIcon('shopping-cart', 22, currentPage==='gro' ? '#7c3aed' : '#9ca3af')
+    + '<span>Grocery</span></button>'
+    + '<button class="ni' + (currentPage==='set' ? ' on' : '') + '" data-nav="set">'
+    + lucideIcon('settings', 22, currentPage==='set' ? '#7c3aed' : '#9ca3af')
+    + '<span>Settings</span></button>';
+  refreshIcons();
+}
+
+function navTo(pg) {
+  currentPage=pg;
+  if(pg!=='set') settingsSubpage=null;
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var pgEl = document.getElementById('pg-'+pg); if(pgEl) pgEl.classList.add('active');
+  renderNav();
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EVENT DELEGATION — single listener, never breaks
+   ═══════════════════════════════════════════════════════════════ */
+document.addEventListener('click', function(e) {
+  var t = e.target;
+  function ga(attr) {
+    var el = t.nodeType === 1 ? t.closest('['+attr+']') : (t.parentElement ? t.parentElement.closest('['+attr+']') : null);
+    return el ? el.getAttribute(attr) : null;
+  }
+  var action = ga('data-action');
+  var id = ga('data-id');
+  var nav = ga('data-nav');
+  var f = ga('data-f');
+  var tag = ga('data-t');
+  var page = ga('data-page');
+  var val = ga('data-val');
+
+  // Debug: uncomment to trace clicks
+  if (action) console.log('click:', action, 'page:', page, 'id:', id, 'val:', val, 'target:', t.tagName, t.className);
+
+  // Navigation
+  if (nav) { navTo(nav); return; }
+
+  // Filter tabs
+  if (f) { filter=f; renderAll(); return; }
+
+  // Tag toggle
+  if (tag) { var tagEl=t.closest('[data-t]'); if(tagEl)tagEl.classList.toggle('on'); return; }
+
+
+
+  // Settings navigation
+  if (action==='set-nav') {
+    console.log('set-nav clicked, page=', page);
+    if (page) { settingsSubpage = page; renderSettings(); refreshIcons(); }
+    return;
+  }
+  if (action==='set-back') {
+    settingsSubpage = null; renderSettings(); refreshIcons(); return;
+  }
+
+  // Notification actions
+  if (action==='toggle-notif') {
+    userSettings.notifEnabled = !userSettings.notifEnabled;
+    saveSettings(); renderSettings(); refreshIcons(); return;
+  }
+  if (action==='request-notif') {
+    if ('Notification' in window) {
+      Notification.requestPermission().then(function(perm){
+        userSettings.notifPermission = perm;
+        saveSettings(); renderSettings(); refreshIcons();
+        if (perm === 'granted') { toast('Notifications enabled!'); scheduleExpirationNotifications(); }
+      });
+    }
+    return;
+  }
+  if (action==='toggle-timing') {
+    // val already resolved by ga()
+    if (!val) { var cb = t.closest('[data-action="toggle-timing"]'); if(cb) val = cb.getAttribute('data-val'); }
+    if (!val) return;
+    var nt = userSettings.notifTimings || [];
+    var idx = nt.indexOf(val);
+    if (idx === -1) nt = nt.concat([val]); else nt = nt.filter(function(x){return x!==val});
+    userSettings.notifTimings = nt;
+    saveSettings(); renderSettings(); refreshIcons(); return;
+  }
+  if (action==='set-custom-days') {
+    var v = parseInt(t.value) || 0;
+    userSettings.notifCustomDays = v;
+    saveSettings(); renderSettings(); refreshIcons(); return;
+  }
+
+  // Settings actions
+  if (action==='add-pref') {
+    // val already resolved by ga()
+    if (!val) return;
+    var dp = (userSettings.dietaryPreferences||[]);
+    if (!dp.some(function(x){return x.toLowerCase()===val.toLowerCase()})) {
+      dp = dp.concat([val]);
+      userSettings = {dietaryPreferences:dp, allergies:userSettings.allergies, strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+      saveSettings();
+    }
+    renderSettings(); refreshIcons(); return;
+  }
+  if (action==='rm-pref') {
+    // val already resolved by ga()
+    var dp = (userSettings.dietaryPreferences||[]).filter(function(x){return x.toLowerCase()!==val.toLowerCase()});
+    userSettings = {dietaryPreferences:dp, allergies:userSettings.allergies, strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+    saveSettings(); renderSettings(); refreshIcons(); return;
+  }
+  if (action==='add-allergy') {
+    // val already resolved by ga()
+    if (!val) return;
+    var al = (userSettings.allergies||[]);
+    if (!al.some(function(x){return x.toLowerCase()===val.toLowerCase()})) {
+      al = al.concat([val]);
+      userSettings = {dietaryPreferences:userSettings.dietaryPreferences, allergies:al, strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+      saveSettings();
+    }
+    renderSettings(); refreshIcons(); return;
+  }
+  if (action==='rm-allergy') {
+    // val already resolved by ga()
+    var al = (userSettings.allergies||[]).filter(function(x){return x.toLowerCase()!==val.toLowerCase()});
+    userSettings = {dietaryPreferences:userSettings.dietaryPreferences, allergies:al, strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+    saveSettings(); renderSettings(); refreshIcons(); return;
+  }
+  if (action==='toggle-strict') {
+    userSettings = {dietaryPreferences:userSettings.dietaryPreferences, allergies:userSettings.allergies, strictMode:!userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+    saveSettings(); return;
+  }
+  if (action==='toggle-swipe') {
+    userSettings = {dietaryPreferences:userSettings.dietaryPreferences, allergies:userSettings.allergies, strictMode:userSettings.strictMode, swipeEnabled:!userSettings.swipeEnabled};
+    saveSettings(); renderAll(); return;
+  }
+
+  // Close settings dropdowns if clicking outside
+  if (!t.closest('.set-search')) {
+    var dd1 = document.getElementById('pref-dd'); if(dd1) dd1.style.display='none';
+    var dd2 = document.getElementById('allergy-dd'); if(dd2) dd2.style.display='none';
+  }
+
+  // Detail modal
+  if (action==='detail') { showDetailModal(id); return; }
+  if (action==='show-about-estimates') {
+    // If on settings page, navigate to about subpage
+    if (currentPage === 'set') { settingsSubpage = 'about'; renderSettings(); refreshIcons(); }
+    // Otherwise open the about modal
+    else {
+      document.getElementById('mo-about').style.display='flex';
+      document.getElementById('mo-about').innerHTML='<div class="mc" style="max-width:400px">'
+        +'<div class="mh"><div class="mt">' + String.fromCodePoint(0x2139, 0xFE0F) + ' About Estimates</div><button class="mx" data-action="close-about">' + String.fromCodePoint(0x2715) + '</button></div>'
+        +'<div style="font-size:.875rem;line-height:1.6;color:var(--g6)">'
+        +'<p>Expiration estimates are based on general food safety guidelines (such as USDA recommendations).</p>'
+        +'<p style="margin-top:10px">Actual shelf life may vary depending on storage conditions, packaging, and handling.</p>'
+        +'<p style="margin-top:10px;font-weight:600;color:var(--g8)">Always use your best judgment and check food before consuming.</p>'
+        +'</div></div>';
+    }
+    return;
+  }
+  if (action==='close-about') { document.getElementById('mo-about').style.display='none'; return; }
+
+  // Inventory card actions
+  if (action==='use') { useItem(id); document.getElementById('mo-detail').style.display='none'; return; }
+  if (action==='swipe-use') { useItem(id); return; }
+  if (action==='edit') { document.getElementById('mo-detail').style.display='none'; showEditModal(id); return; }
+
+  // Grocery actions
+  if (action==='gcheck') { checkOffGrocery(id); return; }
+  if (action==='grm') { removeGrocery(id); return; }
+  if (action==='toast-edit' && _lastToastEditId) {
+    document.getElementById('toast').classList.remove('on');
+    showEditModal(_lastToastEditId);
+    _lastToastEditId = null;
+    return;
+  }
+
+  // Typo correction confirmation
+  if (action==='typo-yes' && pendingTypoCorrection) { doAddGrocery(pendingTypoCorrection.suggestion); return; }
+  if (action==='typo-no' && pendingTypoCorrection) { doAddGrocery(pendingTypoCorrection.original); return; }
+
+  // Modal actions
+  if (action==='close-add') { document.getElementById('mo-add').style.display='none'; return; }
+  if (action==='close-edit') { document.getElementById('mo-edit').style.display='none'; editId=null; return; }
+  if (action==='close-rec') { document.getElementById('mo-rec').style.display='none'; return; }
+  if (action==='close-detail') { document.getElementById('mo-detail').style.display='none'; return; }
+
+  if (action==='save-add') {
+    var name=document.getElementById('add-name').value.trim();
+    if(!name){document.getElementById('add-err').textContent='Enter a name.';document.getElementById('add-name').classList.add('err');return}
+    var result=fixTypo(name);
+    var finalName = result.suggestion && result.suggestion.toLowerCase()!==name.toLowerCase() ? null : name;
+    if (!finalName) {
+      // Show inline confirmation in the modal
+      var errEl = document.getElementById('add-err');
+      errEl.innerHTML = '<span style="color:#5b21b6">Did you mean "'+esc(result.suggestion)+'"? </span>'
+        + '<button data-action="add-typo-yes" style="color:#5b21b6;text-decoration:underline;background:none;border:none;cursor:pointer;font-size:.75rem;font-weight:600">Yes</button>'
+        + ' <button data-action="add-typo-no" style="color:var(--g6);text-decoration:underline;background:none;border:none;cursor:pointer;font-size:.75rem">No, keep "'+esc(name)+'"</button>';
+      document.getElementById('mo-add').setAttribute('data-pending-name', name);
+      document.getElementById('mo-add').setAttribute('data-pending-suggestion', result.suggestion);
+      return;
+    }
+    var loc=document.getElementById('add-loc').value;
+    var exp=document.getElementById('add-exp').value;
+    var amt=document.getElementById('add-amt')?document.getElementById('add-amt').value.trim():'';
+    var isEst=!exp; var dt=exp||exDate(finalName,loc);
+    var notes=document.getElementById('add-notes')?document.getElementById('add-notes').value.trim():'';
+    document.getElementById('mo-add').style.display='none';
+    addInventoryItem(finalName,loc,dt,isEst,[],amt,notes);
+    return;
+  }
+
+  if (action==='add-typo-yes') {
+    var suggestion = document.getElementById('mo-add').getAttribute('data-pending-suggestion');
+    if (!suggestion) return;
+    document.getElementById('add-name').value = suggestion;
+    document.getElementById('add-err').textContent = '';
+    // Update location display
+    var loc2 = classifyLoc(suggestion);
+    document.getElementById('add-loc').value = loc2;
+    toast('Updated to "'+suggestion+'"');
+    return;
+  }
+
+  if (action==='add-typo-no') {
+    var origName = document.getElementById('mo-add').getAttribute('data-pending-name');
+    if (!origName) return;
+    document.getElementById('add-err').textContent = '';
+    var loc3=document.getElementById('add-loc').value;
+    var exp3=document.getElementById('add-exp').value;
+    var isEst3=!exp3; var dt3=exp3||exDate(origName,loc3);
+    var amt3=document.getElementById('add-amt')?document.getElementById('add-amt').value.trim():'';
+    var notes3=document.getElementById('add-notes')?document.getElementById('add-notes').value.trim():'';
+    document.getElementById('mo-add').style.display='none';
+    addInventoryItem(origName,loc3,dt3,isEst3,[],amt3,notes3);
+    return;
+  }
+
+  if (action==='save-edit') {
+    var name=document.getElementById('ed-name').value.trim();
+    if(!name){document.getElementById('ed-err').textContent='Enter a name.';return}
+    var loc=document.getElementById('ed-loc').value;
+    var exp=document.getElementById('ed-exp').value;
+    var amt=document.getElementById('ed-amt')?document.getElementById('ed-amt').value.trim():'';
+    var locChanged = loc !== editOrigLoc;
+    var isEst, dt;
+    if (editExpManual && exp) {
+      // User manually typed a date during this edit session — respect it
+      dt = exp; isEst = false;
+    } else if (locChanged) {
+      // Location changed — ALWAYS recalculate from today
+      dt = exDate(name, loc); isEst = true;
+    } else if (exp) {
+      // No location change, date field has value — keep it
+      dt = exp; isEst = false;
+    } else {
+      // No date, no location change — estimate
+      dt = exDate(name, loc); isEst = true;
+    }
+    // Pantry safety: flag unsafe items
+    var unsafe = (loc === 'pantry' && isPantryUnsafe(name));
+    var notes=document.getElementById('ed-notes')?document.getElementById('ed-notes').value.trim():'';
+    document.getElementById('mo-edit').style.display='none';
+    editInventoryItem(editId, name, loc, dt, isEst, [], amt, unsafe, notes);
+    editId=null; editOrigLoc=null; editOrigExp=null; editExpManual=false;
+    if (unsafe) toast('\u26A0\uFE0F Warning: '+name+' is unsafe in the pantry!');
+    return;
+  }
+
+  // Close modals on overlay click
+  if (t.id==='mo-add'||t.id==='mo-edit'||t.id==='mo-rec'||t.id==='mo-detail'||t.id==='mo-about') { t.style.display='none'; return; }
+});
+
+// Specific button listeners
+document.getElementById('btn-add').addEventListener('click', showAddModal);
+// Grocery add handled by btn-gro-fab below
+document.addEventListener('keydown', function(e){
+  if(e.key==='Enter' && (e.target.id==='pref-inp' || e.target.id==='allergy-inp')){
+    var val = e.target.value.trim();
+    if(!val) return;
+    val = val.charAt(0).toUpperCase()+val.slice(1);
+    if(e.target.id==='pref-inp'){
+      var dp = (userSettings.dietaryPreferences||[]);
+      if(!dp.some(function(x){return x.toLowerCase()===val.toLowerCase()})){
+        userSettings = {dietaryPreferences:dp.concat([val]), allergies:userSettings.allergies, strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+        saveSettings();
+      }
+    } else {
+      var al = (userSettings.allergies||[]);
+      if(!al.some(function(x){return x.toLowerCase()===val.toLowerCase()})){
+        userSettings = {dietaryPreferences:userSettings.dietaryPreferences, allergies:al.concat([val]), strictMode:userSettings.strictMode, swipeEnabled:userSettings.swipeEnabled};
+        saveSettings();
+      }
+    }
+    renderSettings(); refreshIcons();
+    e.preventDefault();
+    return;
+  }
+});
+
+// Grocery input bar
+var groAddBtn = document.getElementById('btn-gro-add');
+var groInp = document.getElementById('gro-inp');
+function doAddGroceryFromInput() {
+  var name = groInp ? groInp.value.trim() : '';
+  if (!name) { if (groInp) groInp.focus(); return; }
+  addGrocery(name);
+  if (groInp) { groInp.value = ''; groInp.focus(); }
+}
+if (groAddBtn) groAddBtn.onclick = doAddGroceryFromInput;
+if (groInp) groInp.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doAddGroceryFromInput();
+});
+
+// gro-inp removed (element does not exist)
+
+
+
+// Auto-detect location in add modal (delegated input event)
+document.addEventListener('input', function(e){
+  if(e.target.id==='pref-inp'){
+    showSearchDropdown('pref-inp','pref-dd',PREF_SUGGESTIONS,userSettings.dietaryPreferences||[],'add-pref');
+    return;
+  }
+  if(e.target.id==='allergy-inp'){
+    showSearchDropdown('allergy-inp','allergy-dd',ALLERGY_SUGGESTIONS,userSettings.allergies||[],'add-allergy');
+    return;
+  }
+  if(e.target.id==='add-name'){
+    var name = e.target.value.trim();
+    var locEl = document.getElementById('add-loc');
+    if(!locEl) return;
+    // Always auto-update location unless user manually changed it
+    if(!addLocManual){
+      if(name){
+        locEl.value = classifyLoc(name);
+      }
+    }
+    // Typo suggestion (separate, non-blocking)
+    var errEl = document.getElementById('add-err');
+    if(errEl && name){
+      var result = fixTypo(name);
+      if(result.suggestion && result.suggestion.toLowerCase() !== name.toLowerCase()){
+        errEl.innerHTML = '<span style="color:#7c3aed;font-size:.75rem">Did you mean '
+          + '"<button data-action="add-typo-yes" style="color:#7c3aed;font-weight:700;text-decoration:underline;background:none;border:none;cursor:pointer;font-size:.75rem">'+esc(result.suggestion)+'</button>"?'
+          + ' <button data-action="add-typo-no" style="color:#9ca3af;text-decoration:underline;background:none;border:none;cursor:pointer;font-size:.75rem">No</button></span>';
+        document.getElementById('mo-add').setAttribute('data-pending-name', name);
+        document.getElementById('mo-add').setAttribute('data-pending-suggestion', result.suggestion);
+      } else {
+        errEl.innerHTML = '';
+      }
+    } else if(errEl) {
+      errEl.innerHTML = '';
+    }
+  }
+});
+
+// Track manual location change in add modal
+document.addEventListener('change', function(e){
+  if(e.target.id==='add-loc'){
+    addLocManual = true;
+  }
+  if(e.target.id==='ed-loc'){
+    var nameEl = document.getElementById('ed-name');
+    var expEl = document.getElementById('ed-exp');
+    var warnEl = document.getElementById('ed-loc-warn');
+    var hintEl = document.getElementById('ed-exp-hint');
+    var name = nameEl ? nameEl.value.trim() : '';
+    var newLoc = e.target.value;
+    if (!name) return;
+    // Pantry safety check
+    if (newLoc === 'pantry' && isPantryUnsafe(name)) {
+      if (warnEl) { warnEl.innerHTML = '<span style="color:var(--rd);font-weight:600">\u26A0\uFE0F This item should not be stored in the pantry.</span>'; }
+    } else {
+      if (warnEl) warnEl.textContent = '';
+    }
+    // Always recalculate and show new expiry when location changes
+    if (expEl) {
+      var newExp = exDate(name, newLoc);
+      if (!isStable(newExp)) {
+        expEl.value = newExp;
+      } else {
+        expEl.value = '';
+      }
+      // Reset manual flag since we're auto-updating
+      editExpManual = false;
+      var days = exDays(name, newLoc);
+      if (hintEl) {
+        if (days >= 9999) hintEl.textContent = '(won\'t expire in '+newLoc+')';
+        else hintEl.textContent = '(~'+days+' days in '+newLoc+')';
+      }
+    }
+  }
+  if(e.target.id==='ed-exp'){
+    editExpManual = true;
+  }
+});
+
+// Escape key
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){
+    document.getElementById('mo-add').style.display='none';
+    document.getElementById('mo-edit').style.display='none';
+    document.getElementById('mo-rec').style.display='none';
+    document.getElementById('mo-detail').style.display='none';
+    document.getElementById('mo-about').style.display='none';
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   SWIPE GESTURE
+   ═══════════════════════════════════════════════════════════════ */
+var swipeStartX = 0;
+var swipeCard = null;
+
+document.addEventListener('touchstart', function(e) {
+  if (userSettings.swipeEnabled === false) return;
+  var card = e.target.closest('.scard');
+  if (!card) return;
+  swipeStartX = e.touches[0].clientX;
+  swipeCard = card;
+}, {passive: true});
+
+document.addEventListener('touchmove', function(e) {
+  if (!swipeCard) return;
+  var dx = e.touches[0].clientX - swipeStartX;
+  if (dx < -40) {
+    swipeCard.classList.add('swiped');
+  } else if (dx > 20) {
+    swipeCard.classList.remove('swiped');
+  }
+}, {passive: true});
+
+document.addEventListener('touchend', function() {
+  swipeCard = null;
+});
+
+// Close any open swipe when tapping elsewhere
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.scard-action') && !e.target.closest('.scard-inner')) {
+    document.querySelectorAll('.scard.swiped').forEach(function(el) { el.classList.remove('swiped'); });
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT — load once, render once
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Notification scheduling — prototype stub.
+   Real implementation requires service workers + Push API. */
+function scheduleExpirationNotifications() {
+  if (!userSettings.notifEnabled) return;
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  var nt = userSettings.notifTimings || ['1'];
+  var daysList = [];
+  for (var i = 0; i < nt.length; i++) {
+    var n = parseInt(nt[i]);
+    if (!isNaN(n)) daysList.push(n);
+  }
+  for (var j = 0; j < inventoryItems.length; j++) {
+    var it = inventoryItems[j];
+    if (isStable(it.exp) || it.unsafe) continue;
+    var d = daysTo(it.exp);
+    if (d < 0) continue;
+    for (var k = 0; k < daysList.length; k++) {
+      if (d === daysList[k]) {
+        var text = d === 0 ? 'Your ' + it.name + ' expires today.'
+          : d === 1 ? 'Your ' + it.name + ' expires tomorrow.'
+          : 'Your ' + it.name + ' expires in ' + d + ' days.';
+        try { new Notification('FridgeMind', { body: text }); } catch(e) {}
+        break;
+      }
+    }
+  }
+}
+
+console.log('SCRIPT STARTED');
+loadData();
+loadSettings();
+console.log('renderNav called');
+renderNav();
+
+// Dedicated nav click listener
+document.getElementById('nav').addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-nav]');
+  if (btn) { navTo(btn.getAttribute('data-nav')); }
+});
+renderAll();
+scheduleExpirationNotifications();
+console.log('auto-location listener attached');
+console.log('FridgeMind v7 loaded.', inventoryItems.length, 'inventory,', groceryItems.length, 'grocery');
+</script>
+</body>
+</html>
